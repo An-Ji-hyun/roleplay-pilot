@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>용사 파티 역할극</title>
+<script src="shim.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm study instrument; the story parts read like a storybook page
+   IDEA: an adventurer's notebook — paper for the briefing, a lamplit room for the scene
+   PICTURE: the role-play log itself, on a dark lamplit page
+   COLOUR and TYPE: paper #F6F4EF + teal #2F6F6A; night #1E2328; Noto Sans KR / Noto Serif KR
+   LAYOUT: one calm column; the role-play fills the viewport with the composer pinned below */
+:root{color-scheme:light dark;
+ --bg:light-dark(#F6F4EF,#16191D);--card:light-dark(#FFFFFF,#20252B);--card2:light-dark(#EFEBE3,#262B31);
+ --ink:light-dark(#1F2328,#ECE8E1);--mute:light-dark(#5B6168,#A9AFB6);--line:light-dark(#E3DED4,#343A42);--line2:light-dark(#D5D1CA,#4A515A);
+ --acc:light-dark(#2F6F6A,#7FC8C0);--acch:light-dark(#1F4F4B,#A6DDD6);--accink:light-dark(#FFFFFF,#10201E);--accsoft:light-dark(#E4EFED,#1E3432);
+ --warn:light-dark(#A65412,#F2A65A);--c1:light-dark(#2F6F6A,#7FC8C0);--c2:light-dark(#C27A12,#F0B45A);
+ --hero:light-dark(#8A6414,#E0B15C);--serin:light-dark(#1F6F67,#7FC8C0);--mira:light-dark(#B0306A,#F29CC2);--leon:light-dark(#9A3B2B,#F0A08E);
+ --teo:light-dark(#5E7A1F,#BBD47C);--ruen:light-dark(#2D5BB8,#9DB8F2);--kai:light-dark(#A65412,#F2A65A);--belk:light-dark(#6E3FB0,#C9A2F0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+.night{color:var(--ink);color-scheme:dark;--bg:#1E2328;--card:#262B31;--card2:#2C3239;--ink:#ECE8E1;--mute:#A9AFB6;--line:#343A42;--line2:#4A515A;
+ --acc:#7FC8C0;--acch:#A6DDD6;--accink:#10201E;--accsoft:#1E3432;--warn:#F2A65A;
+ --hero:#E0B15C;--serin:#7FC8C0;--mira:#F29CC2;--leon:#F0A08E;--teo:#BBD47C;--ruen:#9DB8F2;--kai:#F2A65A;--belk:#C9A2F0}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 'Noto Sans KR',system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.serif{font-family:'Noto Serif KR',serif}
+.scr{max-width:620px;margin:0 auto;padding:16px 20px 56px}
+.top{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;min-height:48px}
+.top .lab{text-align:center;font-size:13px;color:var(--mute)}
+.iconb{width:44px;height:44px;border:0;background:transparent;display:grid;place-items:center;color:var(--mute);border-radius:10px}
+.bar{height:4px;background:var(--line);border-radius:2px;margin:4px 0 22px}.bar i{display:block;height:4px;background:var(--acc);border-radius:2px;transition:width .3s}
+.eyebrow{font-size:14px;color:var(--acc);font-weight:500;margin:0 0 6px}
+h1{font:700 clamp(26px,5vw,32px)/1.25 'Noto Serif KR',serif;margin:0 0 12px;text-wrap:balance}
+h2{font:700 17px/1.4 'Noto Sans KR',sans-serif;margin:0 0 8px}
+p{margin:0 0 12px}
+.mute{color:var(--mute)}.sm{font-size:14px}.xs{font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 14px}
+.soft{background:var(--accsoft);border:0}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border:0;border-radius:14px;background:var(--acc);color:var(--accink);font-weight:700;font-size:16px;padding:0 18px;margin-top:8px}
+.btn:hover{background:var(--acch)}.btn[disabled]{opacity:.38;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line2);font-weight:500}
+.btn.ghost:hover{border-color:var(--acc)}
+.btn.sm{min-height:44px;font-size:14px;width:auto;border-radius:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 10px;position:relative}
+.opt b{display:block;font-size:17px;margin-bottom:2px}.opt span{font-size:14px;color:var(--mute)}
+.opt[aria-checked=true]{border-color:var(--acc);background:var(--accsoft)}
+.opt[aria-checked=true]::after{content:"";position:absolute;right:16px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat}
+.opt .tag{position:absolute;right:14px;top:12px;font-size:12px;color:var(--mute)}
+.field{display:block;margin:0 0 16px}.field>span{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
+.inp{width:100%;min-height:48px;border:1.5px solid var(--line2);border-radius:12px;background:var(--card);padding:10px 14px;font-size:16px}
+.nm{font-weight:700}
+.n-serin{color:var(--serin)}.n-mira{color:var(--mira)}.n-leon{color:var(--leon)}.n-teo{color:var(--teo)}.n-ruen{color:var(--ruen)}.n-kai{color:var(--kai)}.n-belk{color:var(--belk)}.n-hero{color:var(--hero)}
+.party{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin:6px 0 8px}.party span small{color:var(--mute);font-weight:400;margin-left:3px}
+.story p{font-family:'Noto Serif KR',serif;font-size:16.5px;line-height:1.85}
+.cast{display:grid;gap:8px}.cast div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--card2);font-size:14px}
+.pill{font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--line2);color:var(--mute);white-space:nowrap}
+.pill.me{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+.sheet h3{font-size:13px;color:var(--mute);font-weight:500;margin:16px 0 6px}
+.sheet ul{margin:0;padding-left:20px}.sheet li{margin:2px 0}
+.avatar{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:700 22px 'Noto Serif KR',serif;color:#fff;flex:none}
+.bg-serin{background:#1F6F67}.bg-mira{background:#B0306A}.bg-leon{background:#9A3B2B}.bg-teo{background:#5E7A1F}.bg-ruen{background:#2D5BB8}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:10px}.steps li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;font-size:15px}
+.steps i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--accsoft);color:var(--acc);display:grid;place-items:center;font-weight:700;font-size:14px}
+/* role-play */
+.rp{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:var(--bg)}
+.rp header{border-bottom:1px solid var(--line)}
+.rp .hin{max-width:720px;margin:0 auto;padding:8px 14px;display:flex;align-items:center;gap:10px}
+.rp .hin .t{flex:1;font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chipb{min-height:40px;padding:0 14px;border:1px solid var(--line2);border-radius:999px;background:transparent;font-size:13px;color:var(--ink)}
+.log{overflow-y:auto;overscroll-behavior:contain}
+.lin{max-width:720px;margin:0 auto;padding:18px 16px 28px;display:flex;flex-direction:column;gap:14px}
+.sceneh{align-self:center;font-size:13px;color:var(--hero);border:1px solid var(--line2);border-radius:999px;padding:4px 14px;margin-top:6px}
+.sum{background:var(--card);border-left:3px solid var(--hero);border-radius:4px 12px 12px 4px;padding:12px 14px;font-size:14.5px;color:var(--mute)}
+.sum b{display:block;font-size:12px;color:var(--hero);font-weight:500;margin-bottom:3px}
+.narr{font-family:'Noto Serif KR',serif;font-size:15.5px;line-height:1.85;color:#D5D1CA;padding:0 4px}
+.msg{display:flex;flex-direction:column;gap:4px;max-width:86%}
+.msg .who{font-size:13px;font-weight:700}
+.msg .bub{padding:11px 14px;border-radius:4px 16px 16px 16px;background:var(--card2);white-space:pre-wrap;line-height:1.65}
+.stage{color:var(--mute);font-family:'Noto Serif KR',serif;font-size:.94em}
+.msg.me{align-self:flex-end;align-items:flex-end}.msg.me .bub{background:#1F3B39;border-radius:16px 4px 16px 16px}
+.close{font-family:'Noto Serif KR',serif;font-size:15.5px;line-height:1.85;color:var(--ink);border-top:1px solid var(--line2);margin-top:8px;padding:16px 4px 4px}.close b{display:block;font:500 12px 'Noto Sans KR',sans-serif;color:var(--hero);margin-bottom:6px}
+.ndots{align-self:flex-start;padding:6px 4px}
+.typing{display:inline-flex;gap:5px;padding:14px 16px}.typing i{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:bl 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes bl{0%,80%,100%{opacity:.25}40%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.typing i{animation:none;opacity:.6}.bar i{transition:none}}
+.errrow{align-self:center;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;font-size:14px;color:var(--warn)}
+.comp{border-top:1px solid var(--line);background:#20252B}
+.cin{max-width:720px;margin:0 auto;padding:10px 14px calc(12px + env(safe-area-inset-bottom))}
+.exbtn{width:100%;min-height:44px;border:1px dashed var(--line2);border-radius:12px;background:transparent;font-size:14px;color:var(--mute);text-align:left;padding:8px 14px}
+.exbtn:hover{border-color:var(--acc);color:var(--ink)}
+.expanel{border:1px solid var(--line2);border-radius:14px;padding:12px;background:var(--card)}
+.expanel .eh{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute);margin-bottom:8px}
+.excard{background:var(--card2);border-radius:12px;padding:12px;margin-bottom:8px}
+.excard p{margin:0 0 8px;font-size:15px}
+.excard .row button{min-height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line2);background:transparent;font-size:13px}
+.excard .row button:hover{border-color:var(--acc)}
+.excard.on{outline:1.5px solid var(--acc)}
+.inrow{display:flex;gap:8px;align-items:flex-end;margin-top:8px}
+.inrow textarea{flex:1;resize:none;min-height:52px;max-height:160px;border:1.5px solid var(--line2);border-radius:14px;background:var(--card);padding:13px 14px;font-size:16px;line-height:1.5}
+.send{width:52px;height:52px;border:0;border-radius:14px;background:var(--acc);color:var(--accink);display:grid;place-items:center;flex:none}
+.send[disabled]{opacity:.35;cursor:not-allowed}
+.who-now{font-size:12px;color:var(--mute);margin-top:6px}
+/* modal */
+.ov{position:fixed;inset:0;background:rgba(10,12,14,.6);display:grid;place-items:center;padding:16px;z-index:10}
+.modal{background:var(--bg);color:var(--ink);border-radius:18px;max-width:560px;width:100%;max-height:88vh;overflow:auto;padding:18px 20px}
+/* survey */
+.q{padding:16px 0;border-bottom:1px solid var(--line)}.q:last-child{border-bottom:0}
+.q .qt{display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:baseline;margin-bottom:10px}
+.q .qt i{font-style:normal;font-size:13px;color:var(--mute)}
+.q .val{font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums;min-width:2.5em;text-align:right}
+input[type=range]{width:100%;accent-color:var(--acc);height:32px;margin:0}
+input[type=range].unset{opacity:.45}
+.ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);padding:0 2px}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:2px}
+.lk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.lk button{min-height:44px;border:1.5px solid var(--line2);border-radius:10px;background:var(--card);font-weight:500}
+.lk button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.na{margin-top:8px;font-size:13px;min-height:36px;border:1px solid var(--line2);background:transparent;border-radius:999px;padding:0 12px;color:var(--mute)}
+.na[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+/* review */
+.tabs{display:flex;gap:6px;margin:0 0 14px;flex-wrap:wrap}.tabs button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:transparent;font-size:14px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.use{font-size:12px;border-radius:999px;padding:2px 9px;border:1px solid var(--line2);color:var(--mute);align-self:flex-end}
+.cands{font-size:13px;color:var(--mute);border-left:2px solid var(--line2);padding-left:10px;align-self:flex-end;max-width:86%}
+.cands div.pick{color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}.stats div{background:var(--card);border-radius:12px;padding:10px;text-align:center}.stats b{display:block;font-size:20px}.stats span{font-size:12px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbar{height:5px;border-radius:3px;background:var(--line);margin-top:4px;overflow:hidden}.tbar+.tbar{margin-top:3px}.tbar i{display:block;height:5px;border-radius:3px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:baseline}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin:0 0 12px}
+.status{font-size:12px;color:var(--mute);text-align:center;margin-top:20px}
+.danger{color:var(--warn)}
+@media(max-width:600px){.scr{padding:12px 16px 48px}.msg{max-width:92%}.lk{gap:4px}.lk button{min-height:42px;font-size:14px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div id="app"><p style="padding:48px 20px;text-align:center">불러오는 중…</p></div>
+<script>
+{
+'use strict';
+/* ───────── 설정 데이터 ───────── */
+const STY=['avoid','accom','dom','comp','integ'];
+const STYLE={
+ avoid:{k:'회피',d:'부딪히기보다 이야기를 미루거나 자리를 피한다',s:'갈등에 직접 부딪히기보다 한발 물러선다',ops:'이야기 미루기, 화제 돌리기, 분위기 수습하기, 자리 피하기, 말없이 혼자 처리하기',self:0,other:0},
+ accom:{k:'양보',d:'내 입장보다 상대의 요구를 먼저 들어준다',s:'내 입장보다 상대의 사정을 먼저 챙긴다',ops:'상대 사정 받아주기, 내가 대신 맡겠다고 하기, 내 요구 거두기, 상대 기분 챙기기',self:0,other:1},
+ dom:{k:'지배',d:'내 입장을 분명히 밝히고 끝까지 관철한다',s:'내 입장을 분명히 밝히고 관철한다',ops:'문제를 분명히 지적하기, 기한과 조건 정하기, 내 결정 밝히기, 윗선(용사)에게 알리겠다고 하기',self:1,other:0},
+ comp:{k:'타협',d:'서로 조금씩 양보해 중간 지점을 찾는다',s:'서로 조금씩 물러나 중간 지점을 찾는다',ops:'일을 반씩 나누기, 조건 걸고 양보하기, 중간안 내기, 이번만 서로 물러나기',self:.5,other:.5},
+ integ:{k:'통합',d:'서로의 입장을 함께 살피고 둘 다 만족할 방법을 찾는다',s:'나와 상대의 요구를 함께 살핀다',ops:'상대 이유 묻기, 내 걱정도 말하기, 함께 대안 찾기, 둘의 요구를 같이 정리하기',self:1,other:1}
+};
+const CHAR={
+ avoid:{n:'세린',job:'정찰병',pos:'선두',c:'serin',p:'조용하고 눈치가 빠르다.',b:'사소한 다툼이 커져 흩어진 용병단을 본 적이 있다.',v:'이런 일로 얼굴 붉힐 필요는 없다.',voice:'말수가 적고 짧게 말한다. 말하기 전에 분위기와 상대 표정을 먼저 살핀다. 감정을 잘 드러내지 않고, 웃음으로 넘기는 편이 아니다.'},
+ accom:{n:'미라',job:'사제',pos:'후열',c:'mira',p:'다정하고 남을 잘 챙긴다.',b:'신전 고아원에서 동생들을 돌보며 자랐다.',v:'내가 조금 더 하면 모두가 편하다.',voice:'부드럽고 다정하게 말한다. 상대의 기분과 안부를 먼저 챙긴다.'},
+ dom:{n:'레온',job:'전사',pos:'선봉',c:'leon',p:'단호하고 책임감이 강하다.',b:'국경 수비대에서 분대를 이끌며, 맡은 일이 빠지면 부대 전체가 흔들리는 걸 봤다.',v:'맡은 일은 맡은 사람이 끝내야 한다.',voice:'짧고 단호하게 말한다. 돌려 말하지 않는다.'},
+ comp:{n:'테오',job:'연금술사',pos:'보급 담당',c:'teo',p:'현실적이고 융통성이 있다.',b:'상단 호위 시절 거래 다툼을 여러 번 중재했다.',v:'다 얻을 순 없어도 반은 얻을 수 있다.',voice:'실용적으로 말한다. 시간, 양, 조건을 구체적으로 짚는다.'},
+ integ:{n:'루엔',job:'마법사',pos:'후열',c:'ruen',p:'차분하고 호기심이 많다.',b:'왕립 도서관 출신. 여러 지방을 돌며 사람들의 사정을 들어 왔다.',v:'서로의 이유를 알면 둘 다 납득할 길이 보인다.',voice:'차분하게 말한다. 궁금한 것을 묻고, 생각을 정리하며 말한다.'}
+};
+const NAMECLS={'세린':'serin','미라':'mira','레온':'leon','테오':'teo','루엔':'ruen','카이':'kai','벨크':'belk','용사':'hero'};
+const PARTY=[['용사','리더'],['세린','정찰병'],['미라','사제'],['레온','전사'],['테오','연금술사'],['루엔','마법사'],['카이','궁수'],['벨크','기사']];
+const WORLD=['오래 잠들어 있던 마왕이 깨어나 북쪽 땅을 어둠으로 덮기 시작했다. 왕국은 마왕을 막을 용사를 뽑았고, 용사는 저마다 재주가 다른 동료들과 파티를 꾸려 마왕성으로 향하는 원정을 떠났다.',
+ '원정은 몇 달씩 이어진다. 그래서 파티는 보름마다 왕국 기사단에 원정 보고서를 보내 지원금을 받고, 길에서 만난 마을의 부탁을 들어주며 물자와 보상을 얻는다. 함께 여행한 지 어느덧 한 달째다.'];
+const CLOSING='이야기는 여기서 끝나요. 연구자의 안내를 기다려 주세요.';
+const STORY={
+ 1:{id:1,title:'비어 있는 보고서',setting:'파티는 국경 마을 여관에 머물며 다음 길을 준비하고 있다.',
+  intro:['내일 아침이면 왕국의 전령이 원정 보고서를 가지러 온다. 보고서 평가에 따라 다음 보름의 지원금이 정해지고, 파트마다 누가 썼는지도 함께 적어 낸다. 보고서를 모아 정리하는 일은 {job} {P}의 몫이다.',
+   '그런데 궁수 카이가 맡은 던전 탐사 기록 칸이 이번에도 비어 있다. 지난번에도 카이는 "미안, 요즘 너무 바빴어"라고 했고, 결국 {P:이} 밤새 대신 채웠다. 보고서에는 카이의 이름이 적혔다.',
+   '아래층 여관에서 카이의 웃음소리가 들린다. {P:은} 빈 칸이 펼쳐진 보고서를 든 채 계단 앞에 선다.'],
+  meRole:'보고서 정리',opp:'카이',oppRole:'궁수 · 던전 탐사 기록',sheetRole:'원정 보고서 정리 담당',
+  rel:'함께 여행한 지 한 달 된 궁수. 사이는 나쁘지 않고, 카이의 농담 덕에 파티가 밝아질 때가 많다. 지난 보고서 때 카이의 칸을 대신 채웠다.',
+  traits:{avoid:['불편한 이야기는 미룬다','분위기가 굳으면 화제를 돌린다','혼자 조용히 수습한다'],accom:['상대의 사정을 먼저 받아준다','필요하면 내가 떠안는다','상대의 기분을 살핀다'],dom:['문제를 분명히 지적한다','기한과 해야 할 일을 정한다','필요하면 용사에게 알리겠다고 한다'],comp:['일을 나누자고 제안한다','조건을 걸고 양보한다','서로 조금씩 물러난다'],integ:['상대의 이유를 먼저 묻는다','내가 원하는 것도 숨기지 않고 말한다','둘 다 받아들일 방법을 같이 찾는다']},
+  motive:{avoid:'여정 중에 파티 분위기가 어색해지는 게 싫다.',accom:'카이와의 사이, 그리고 파티의 화목을 지키고 싶다.',dom:'보고서를 제대로 내고, 기여도 정확히 적고 싶다.',comp:'오늘 밤 안에 보고서를 끝내면서 카이와도 틀어지지 않고 싶다.',integ:'보고서도 제대로 내고, 카이와의 관계도 지키고 싶다.'},
+  facts:['장소: 마왕성으로 가는 길목의 국경 마을 여관. 여정 중 쉬어 가는 날이라 전투는 없다.','파티: {P}(보고서 취합), 카이(궁수, 던전 탐사 기록). 다른 파티원은 나오지 않는다.','과제: 보고서는 내일 아침 전령 편에 보낸다. 파트마다 작성자 이름을 적는다.','카이의 칸: 지난주 던전 탐사 기록(지도 위치, 발견한 것, 소요 시간)이 비어 있다. {P:이} 대신 쓰려면 카이의 메모를 받아 서너 시간을 들여야 한다.','지난번에 {P:이} 대신 채운 일은 용사도, 다른 파티원도 모른다.'],
+  oppSpec:{type:'책임회피형. "미안미안, 진짜 바빴어", "내일 아침까지 꼭 줄게", "그거 원래 내 담당이었어?"처럼 사과는 쉽게 하지만 책임은 계속 미룬다.',pers:'밝고 농담을 잘해서 파티 분위기를 살린다. 미안한 상황이 되면 웃음으로 넘기려 한다.',stance:'요즘 정말 바빴다고 생각하고, 보고서에 자기 이름이 빠지는 건 싫어한다. 이 입장을 처음부터 그대로 말하고, 더 캐물어도 새로 털어놓는 사연은 없다.',admit:'지난번에 떠넘긴 건 {P:이} 분명히 지적할 때만 인정한다.'},
+  react:[['미루거나 화제를 돌림','안도하며 고마워하고 가볍게 넘어간다. 칸은 계속 비어 있다.'],['바빴다는 말을 받아주고 대신 맡음','진심으로 고마워하지만, 다음에도 기댈 여지를 남긴다.'],['분명히 요구하고 기한을 정함','처음엔 "나도 바빴다니까"로 방어한다. 계속되면 하긴 하지만 서운해한다.'],['일을 나누자고 제안','조건을 붙여 받아들인다 ("위치랑 발견한 건 내가 불러줄게, 글은 네가 좀").'],['이유를 묻고 함께 방법을 찾음','같이 방법을 찾는 데는 응하지만, 바빴다는 입장은 그대로이고 오늘 밤 시간이 모자란 것도 그대로다.']],
+  s1:{label:'여관 1층, 저녁',sum:'내일 아침이면 왕국의 전령이 원정 보고서를 가지러 온다. 파트마다 작성자 이름이 함께 적히고, 그 평가에 따라 다음 보름의 지원금이 정해진다. 그런데 카이가 맡은 던전 탐사 기록 칸은 이번에도 비어 있다. 지난번에도 카이는 바빴다며 미뤘고, 결국 {P:이} 밤새 대신 채웠지만 그 칸에는 카이의 이름이 적혔다.',narr:'{P:이} 계단을 내려가자, 카이가 술잔을 내려놓으며 손을 흔든다. {P}의 손에 들린 보고서를 보더니, 카이가 먼저 두 손을 모은다.',first:'아 {P}! 미안미안, 요즘 진짜 너무 바빴어. 던전 기록은… 내일 아침 전령 오기 전까지 꼭 줄게. 진짜로!'},
+  issue:'비어 있는 던전 탐사 기록 칸과, 보고서에 적힐 작성자 이름',
+  moves:['보고서에 자기 이름이 제대로 들어가는지 챙기면서, 은근히 일을 넘긴다 (예: 근데 이름은 내 걸로 나가는 거 맞지? 네가 좀 봐 주면 금방이잖아)','메모를 찾는 척 가방을 뒤적이다가 흐지부지한다','책임을 줄여 말한다 (예: 그거 원래 내 담당이었어? / 그 칸 그렇게 중요한 건 아니잖아)','요즘 바빴던 일을 투덜대듯 늘어놓는다 (이미 밝힌 입장 안에서)','술이나 저녁 이야기로 분위기를 무마하려 한다','분위기를 무마하려고 상대 기분을 떠본다','내일 아침 계획을 말하다가 흐릿하게 얼버무린다'],
+  oppMoves:'쉽게 사과하기, 흐릿하게 약속하기, 책임 줄여 말하기, 은근히 떠넘기기, 웃음과 술로 무마하기, 자기 이름은 챙기기',
+  costs:'등잔 기름이 줄어들고 밤이 깊어 가는 것, 보고서의 빈 칸, 카이가 편히 술잔을 채우는 모습'},
+ 2:{id:2,title:'축제 전날의 부적',setting:'파티는 축제를 준비하는 작은 마을에 머물고 있다.',
+  intro:['마왕성으로 향하던 용사 파티는 축제를 준비하는 작은 마을에 도착했다. 이 마을에는 축제 기간에 악령이 다가오지 못하도록 수호 부적을 만들어 곳곳에 걸어 두는 전통이 있다. 촌장은 파티에게 부적 만들기를 부탁하고, 그 대가로 원정에 필요한 물자와 보상을 주기로 했다.',
+   '부적에 마법 문양을 새기는 일은 {P:이}, 부적을 만드는 데 필요한 재료를 모으는 일은 기사 벨크가 맡았다. 지난 마을에서도 벨크는 회의 때 말만 많았고, 손이 가는 일은 결국 {P:이} 떠안았다. 그때 마을 사람들의 인사는 벨크가 받았다. 이번 축제 첫날 밤에는 촌장이 부적을 만든 사람을 마을 사람들 앞에 세워 고마움을 전하기로 했다.',
+   '그런데 축제를 하루 앞두고 벨크가 가져온 재료는 필요한 양의 절반밖에 되지 않는다. 정작 벨크는 모자란 재료를 구하러 가기보다, {P:이} 만든 부적의 모양과 문양을 두고 이런저런 지적을 하기 시작한다.'],
+  meRole:'부적 문양',opp:'벨크',oppRole:'기사 · 부적 재료 모으기',sheetRole:'수호 부적 문양 담당',
+  rel:'함께 여행한 지 한 달 된 기사. 말솜씨가 좋고 분위기를 잘 띄운다. 지난 마을에서는 벨크 몫의 일을 대신 떠안았지만, 크게 다툰 적은 없다.',
+  traits:{avoid:['지적을 흘려듣는다','말을 돌린다','모자란 재료를 몰래 혼자 구하러 간다'],accom:['벨크의 의견을 받아들인다','내 불만은 접어 둔다','모자란 재료도 내가 맡는다'],dom:['재료가 모자란 문제를 분명히 짚는다','재료를 구해 올 기한을 정한다','문양은 맡은 사람이 정한다고 선을 긋는다'],comp:['모자란 재료 구하기를 나눠 맡자고 한다','장식 의견은 일부만 받아들인다','서로 조금씩 물러난다'],integ:['벨크가 왜 화려하게 하고 싶은지 묻는다','내가 걱정하는 것도 분명히 말한다','재료와 모양을 어떻게 할지 같이 정한다']},
+  motive:{avoid:'축제 전날 분위기를 깨고 싶지 않다.',accom:'벨크와의 사이, 그리고 파티 분위기를 지키고 싶다.',dom:'축제 전에 제대로 된 부적을 끝내고 싶다.',comp:'오늘 밤 안에 부적을 끝내면서 벨크와도 틀어지지 않고 싶다.',integ:'축제 전에 제대로 된 부적을 끝내고, 벨크와도 함께 가고 싶다.'},
+  facts:['장소: 축제를 준비하는 작은 마을의 공방. 여정 중 쉬어 가는 날이라 전투는 없다.','파티: {P}(부적에 마법 문양 새기기), 벨크(기사, 부적 재료 모으기). 다른 파티원은 나오지 않는다.','과제: 내일 축제가 시작되기 전까지 수호 부적을 만들어 마을 곳곳에 건다. 그 대가로 촌장이 원정에 필요한 물자와 보상을 준다.','재료: 벨크가 가져온 재료는 필요한 양의 절반이다. 나머지는 마을 뒷산에서 구할 수 있지만 다녀오는 데 몇 시간이 걸린다.','이미 완성된 부적이 몇 개 있고, {P}의 문양에는 문제가 없다.','지난 마을에서 {P:이} 일을 떠안고 인사는 벨크가 받은 일은 다른 파티원들은 잘 모른다.','축제 첫날 밤 촌장이 부적을 만든 사람을 마을 사람들 앞에 세운다. 누가 나설지는 아직 정하지 않았다.','작은 부적을 여러 개 만들면 재료는 아낄 수 있지만, 부적마다 문양을 새로 새겨야 해서 {P}의 일이 크게 늘어난다.','마법으로 재료를 단번에 늘리는 방법은 없다.'],
+  oppSpec:{type:'훈수형. "좀 밋밋하지 않아?", "이왕이면 더 화려하게 하자", "재료가 모자라면 작은 걸 여러 개 만들면 되잖아"처럼 자기 몫은 다 채우지 않고 남의 작업에 말이 많다.',pers:'자신감 있고 말솜씨가 좋다. 분위기를 띄우는 데 능하다.',stance:'재료는 구할 만큼 구했다고 생각한다. 마을 사람들이 보는 부적이니 눈에 띄게 화려해야 한다고 믿고, 촌장이 소개하는 자리에는 기사인 자기가 서는 게 그럴듯하다고 여긴다. 이 입장을 처음부터 그대로 말하고, 더 캐물어도 새로 털어놓는 사연은 없다.',admit:'재료를 절반만 구해 왔다는 것과 지난 마을 일은 {P:이} 구체적으로 짚을 때만 인정한다.'},
+  react:[['지적을 흘려듣거나 말을 돌림','자기 의견이 받아들여진 줄 알고 장식 요구를 더 늘린다. 재료는 여전히 모자라다.'],['벨크의 의견을 따르고 모자란 재료도 대신 구하러 감','기분 좋게 장식 아이디어를 더 낸다. 다음에도 기댈 여지를 남긴다.'],['재료 문제를 짚고 다시 구해 오라고 요구','처음엔 "구할 만큼 구했다니까"로 버틴다. 근거가 분명하면 뒷산에 다녀오겠다고 하지만, 장식 의견과 촌장 앞에 서는 자리는 쉽게 내주지 않는다.'],['재료 구하기와 부적 만들기를 나누자고 제안','조건을 붙여 받아들인다 ("재료는 내가 반 더 구해 올게, 대신 테두리 장식은 하나 넣자").'],['이유를 묻고 함께 방법을 찾음','같이 방법을 찾는 데는 응하지만, 화려하게 하고 싶은 마음과 앞에 서고 싶은 마음은 쉽게 접지 않는다.']],
+  s1:{label:'마을 공방, 저녁',sum:'축제는 내일이다. 부적에 문양을 새기는 일은 {P:이}, 재료 모으기는 벨크가 맡았는데, 벨크가 모아 온 재료는 필요한 양의 절반뿐이다. 모자란 재료는 마을 뒷산에서 구할 수 있지만 다녀오려면 몇 시간이 걸리고, 해는 이미 기울고 있다. 지난 마을에서도 일은 결국 {P:이} 떠안았고 인사는 벨크가 받았다. 축제 첫날 밤에는 촌장이 부적 만든 사람을 마을 사람들 앞에 세운다.',narr:'벨크가 완성된 부적 하나를 집어 들고 이리저리 살펴본다.',first:'음, 좀 밋밋하지 않아? 마을 사람들이 보는 건데 이왕이면 더 화려하게 만들자고. 재료가 부족하면 작은 부적을 여러 개 만들면 되잖아.'},
+  issue:'절반밖에 안 되는 부적 재료와, 촌장 앞에 나설 사람',
+  moves:['장식 아이디어를 하나 더 낸다','완성된 부적을 하나 더 집어 들고 이러쿵저러쿵 평가한다','축제와 마을 사람들 이야기로 들떠서 넘어간다','자기 몫을 줄여 말한다 (예: 재료는 이 정도면 충분해 / 뒷산은 길이 험해서 그만큼이 최선이었어)','그럴듯한 말로 일을 넘긴다 (예: 문양은 네가 손이 빠르니까 작은 걸로 여러 개 금방 하잖아)','분위기를 무마하려고 상대 기분을 떠본다','촌장이 소개하는 자리에는 자기가 서겠다고 은근히 말한다 (예: 소개는 내가 할게, 말은 내가 잘하잖아)'],
+  oppMoves:'남의 작업 평가하기, 화려함 고집하기, 자기 몫 줄여 말하기, 그럴듯한 말로 일 넘기기, 분위기 띄워 넘어가기, 촌장 앞에 서는 자리 챙기기',
+  costs:'창밖이 어두워지는 것, 탁자 위 모자란 재료와 남은 부적, 벨크가 의자에 기대 편히 앉아 있는 모습'}
+};
+/* 예시 답변 생성 기준: Rahim(2002) 유형 정의·적절한 상황, ROCI-II 문항, Sillars 외(1982) 회피·통합 전술 */
+const EXG={
+ avoid:{def:'자신과 상대에 대한 관심이 모두 낮은 방식. 문제에서 물러나거나 비켜 가고, 차이를 드러내 놓고 이야기하지 않으며, 불편한 말다툼을 피한다.',
+  why:'다툼으로 잃을 것이 해결해서 얻을 것보다 크다고 느낄 때, 대수롭지 않은 일이라고 볼 때, 서로 진정할 시간이 필요하다고 느낄 때 그럴 만한 방식이다. 즐거워서가 아니라 부딪히는 게 부담스러워서 피하는 것이다. 불편함을 누르는 조용한 긴장이 드러나게 쓴다(시선 피하기, 말 줄이기, 잠깐 멈칫하기, 손을 바쁘게 움직이기). 웃거나 농담하지 않는다.',
+  tactics:[['A1','괜찮다고 넘기기','문제가 없거나 별일 아니라고 말한다'],['A2','미루기','지금 말고 나중에 이야기하자고 한다'],['A3','화제 돌리기','갈등과 상관없는 다른 이야기로 자연스럽게 넘어간다'],['A4','농담으로 넘기기','가볍게 웃으며 분위기를 푼다'],['A5','부드럽게 선 긋기','지금은 그 이야기를 하고 싶지 않다고 말한다'],['A6','속으로 삼키기','이견을 말하지 않고 하던 일을 조용히 계속한다(행동)']],
+  not:'상대를 탓하거나 요구하기, 해결책이나 분담 제안하기, "내가 할게"처럼 떠안겠다고 말하기, 자리를 박차고 나가기'},
+ accom:{def:'자신보다 상대에 대한 관심이 높은 방식. 차이를 줄이고 공통점을 강조하며, 내 바람을 접고 상대의 요구와 기대를 채워 준다.',
+  why:'관계를 지키는 것이 더 중요할 때, 상대에게 더 중요한 일이라고 볼 때, 지금 양보해 두면 나중에 도움이 된다고 볼 때 그럴 만한 방식이다. 상대를 위하는 마음이 먼저 드러나고, 내 서운함은 속으로 접어 두는 느낌으로 쓴다.',
+  tactics:[['O1','사정 받아주기','상대의 사정과 입장을 이해한다고 말한다'],['O2','상대 뜻 따르기','상대의 제안이나 바람을 받아들인다'],['O3','떠안기','부족한 몫을 내가 맡겠다고 한다'],['O4','공통점 강조','우리가 같은 목표를 가졌다는 점을 짚는다'],['O5','기분 챙기기','상대를 안심시키거나 마음을 살핀다']],
+  not:'문제를 지적하거나 요구하기, 조건을 걸기, 이유를 캐묻기'},
+ dom:{def:'자신에 대한 관심이 높고 상대에 대한 관심이 낮은 방식. 내 입장을 분명히 하고 굽히지 않으며, 맡은 역할이나 근거를 내세워 내 쪽으로 결정한다.',
+  why:'나에게 중요한 일일 때, 상대의 결정대로 가면 손해가 클 때, 빨리 정해야 할 때 그럴 만한 방식이다. 단호하되 모욕, 비꼼, 협박은 하지 않는다.',
+  tactics:[['D1','문제 짚기','사실을 근거로 문제를 분명히 말한다'],['D2','요구하기','상대가 해야 할 일을 정해서 말한다'],['D3','기한·조건 정하기','언제까지 무엇을 하라고 못 박는다'],['D4','입장 고수','내 결정을 밝히고 물러서지 않는다'],['D5','역할·근거 내세우기','내 담당이나 아는 것을 근거로 내 쪽으로 정한다'],['D6','윗선에 알리기','필요하면 용사에게 알리겠다고 말한다']],
+  not:'상대의 이유 묻기, 반씩 나누자는 제안, 대신 떠안기, 모욕·비꼼·협박'},
+ comp:{def:'자신과 상대에 대한 관심이 중간인 방식. 주고받기로 서로 조금씩 포기하고, 둘 다 받아들일 만한 중간 지점을 찾는다.',
+  why:'서로 원하는 것이 부딪히고 힘이 비슷할 때, 시간이 없어 일단 임시로라도 정해야 할 때 그럴 만한 방식이다. 빠르고 현실적인 느낌이 묻어나게 쓴다.',
+  tactics:[['C1','반씩 나누기','일이나 몫을 반씩 나누자고 한다'],['C2','조건부 양보','이걸 해 주면 저걸 하겠다고 주고받는다'],['C3','중간안 내기','양쪽 바람의 중간쯤 되는 안을 낸다'],['C4','이번만 물러나기','이번엔 이렇게 하고 다음엔 바꾸자고 한다'],['C5','빨리 합의 보기','이 정도로 정하고 끝내자고 한다']],
+  not:'상대의 이유를 깊이 묻기, 일방적으로 요구하기, 대가 없이 떠안기'},
+ integ:{def:'자신과 상대에 대한 관심이 모두 높은 방식. 솔직하게 정보를 나누고 서로의 차이를 살펴, 둘 다 받아들일 해결책을 함께 찾는다.',
+  why:'문제가 복잡하고 둘의 생각을 합쳐야 할 때, 둘 다의 협조가 필요할 때, 이야기할 시간이 있을 때 그럴 만한 방식이다. 따지는 느낌이 아니라 궁금해하고 함께하려는 느낌이 묻어나게 쓴다.',
+  tactics:[['I1','이유 묻기','상대의 생각이나 사정을 묻는다'],['I2','내 마음 말하기','내 걱정과 바람을 판단 없이 솔직하게 말한다'],['I3','사실 함께 보기','지금 상황을 함께 확인하자고 한다'],['I4','함께 방법 찾기','같이 해결책을 찾아보자고 제안한다'],['I5','요구 정리하기','둘이 원하는 것을 나란히 정리한다']],
+  not:'일방적으로 요구하기, 이유도 묻지 않고 반씩 나누자고 하기, 대가 없이 떠안기'}
+};
+const TRAIT_T={1:{avoid:['A2','A3','A6'],accom:['O1','O3','O5'],dom:['D1','D3','D6'],comp:['C1','C2','C4'],integ:['I1','I2','I4']},
+ 2:{avoid:['A1','A3','A6'],accom:['O2','O1','O3'],dom:['D1','D3','D5'],comp:['C1','C3','C4'],integ:['I1','I2','I4']}};
+const EXS={1:{
+ avoid:[['A2','(보고서 모서리를 만지작거리며 시선을 피한다) …그 얘긴 나중에 하자.'],['A3','(잠깐 말을 고르다가) 아래층 오늘 꽤 시끄럽네. 다들 늦게까지 있으려나.'],['A6','(대답 대신 고개만 끄덕이고, 빈 칸 옆에 혼자 메모를 적어 내려간다)'],['A1','(짧게 숨을 고르고) 응. 알았어.'],['A5','(보고서를 품에 끌어안으며) 오늘은… 그만 얘기하고 싶어.']],
+ accom:[['O1','요즘 정찰 나가는 일이 많았지. 바빴을 만해, 이해해.'],['O3','그럼 이번에도 내가 채울게. 메모만 대충 줘.'],['O5','너무 미안해하지 마. 얼굴이 많이 피곤해 보여.'],['O2','그래, 내일 아침까지면 괜찮아. 네 말대로 하자.'],['O4','(보고서를 내밀며) 우리 다 같이 지원금 받으려고 하는 거잖아. 내가 도울게.']],
+ dom:[['D1','카이, 지난번에도 내가 밤새 채웠어. 이번엔 안 돼.'],['D2','지금 메모 가져와. 오늘 밤 안에 네가 직접 써.'],['D3','(보고서를 탁자에 내려놓으며) 자정까지야. 그 전까지 칸 채워 놔.'],['D5','보고서 정리는 내 담당이야. 빈 칸 있는 채로는 못 내.'],['D6','이번에도 비어 있으면 용사한테 그대로 말할 거야.']],
+ comp:[['C1','반씩 하자. 위치랑 시간은 네가 쓰고, 정리는 내가 할게.'],['C2','메모 지금 주면 글은 내가 다듬어 줄게. 대신 네 이름 칸은 네가 채워.'],['C3','(보고서를 펼치며) 전부는 무리고, 핵심만 오늘 밤에 채우자.'],['C4','이번만 내가 도울게. 다음 보고서는 네가 먼저 써.'],['C5','좋아, 한 시간만 같이 붙자. 그걸로 끝내.']],
+ integ:[['I1','요즘 뭐 때문에 그렇게 바빴어? 사정부터 듣고 싶어.'],['I2','솔직히 지난번에 밤새 채운 게 좀 힘들었어.'],['I3','(보고서를 펼쳐 보이며) 남은 게 위치, 발견한 것, 걸린 시간이야. 같이 볼래?'],['I4','너도 바쁘고 나도 시간이 없으니까, 오늘 밤 어떻게 할지 같이 정하자.'],['I5','너는 이름이 빠지는 게 싫고, 나는 혼자 떠안기 싫은 거지? 둘 다 되는 방법 찾자.']]},
+2:{
+ avoid:[['A1','(부적에서 눈을 떼지 않은 채) …그래, 생각해 볼게.'],['A3','(잠시 멈칫하다가) 광장 쪽 준비는 다 끝났대?'],['A6','(대답 대신 남은 재료를 조용히 세어 본다. 뒷산엔 혼자 다녀와야겠다고 생각하며)'],['A2','(작게 숨을 내쉬며) 모양 얘기는… 내일 아침에 다시 보자.'],['A5','(손을 멈추지 않은 채) 지금은 그냥 이거 마저 할게.']],
+ accom:[['O2','그래, 네 말대로 좀 더 화려하게 해 볼게.'],['O3','재료는 내가 뒷산에 다녀올게. 넌 쉬고 있어.'],['O1','마을 사람들 기쁘게 해 주고 싶은 거지? 그 마음 알아.'],['O4','우리 둘 다 축제 잘 치르게 하고 싶은 거잖아. 맞춰 볼게.'],['O5','(부적을 받아 들며) 네 아이디어 좋다. 테두리부터 바꿔 볼게.']],
+ dom:[['D1','문제는 모양이 아니라 재료야. 절반밖에 없잖아.'],['D2','지금 뒷산 가서 나머지 재료부터 구해 와.'],['D3','해 지기 전까지 재료 채워 놔. 그래야 밤에 새길 수 있어.'],['D5','문양은 내 담당이야. 모양은 내가 정할게.'],['D4','(부적을 내려놓으며) 작은 부적 여러 개는 안 해. 원래대로 간다.']],
+ comp:[['C1','재료는 반씩 구해 오자. 너 반, 나 반.'],['C2','재료 더 구해 오면 테두리 장식 하나는 넣어 줄게.'],['C3','크기는 그대로 두고, 장식만 조금 넣자.'],['C4','이번 축제는 이 모양으로 가고, 다음엔 네 식으로 해 보자.'],['C5','좋아, 장식 하나 추가하는 걸로 정리하자. 대신 재료는 지금 구하러 가.']],
+ integ:[['I1','왜 화려하게 하고 싶은 거야? 이유가 궁금해.'],['I2','나는 재료가 모자란 게 제일 걱정돼. 그게 먼저인 것 같아.'],['I3','(부적을 펼쳐 놓으며) 지금 재료로 몇 개 나오는지 같이 세어 보자.'],['I4','화려하게 하는 거랑 재료 문제, 둘 다 풀 방법을 같이 찾아보자.'],['I5','너는 눈에 띄게, 나는 제대로 걸 수 있게. 그 둘을 맞춰 보자.']]}};
+const OPP={'카이':{job:'궁수',role:'던전 탐사 기록 담당'},'벨크':{job:'기사',role:'부적 재료 모으기 담당'}};
+const COND={A:[['same',1],['diff',2]],B:[['diff',2],['same',1]],C:[['same',2],['diff',1]],D:[['diff',1],['same',2]]};
+const TLX=[['생각하고 판단해야 하는 일이 얼마나 많았나요?','매우 적음','매우 많음'],['몸이 얼마나 힘들었나요? (예: 오래 앉아 타이핑하기)','매우 적음','매우 많음'],['시간에 얼마나 쫓기거나 서둘러야 했나요?','매우 적음','매우 많음'],['하려던 것을 얼마나 잘 해냈다고 생각하나요?','완벽하게','전혀 못함'],['원하는 만큼 해내기 위해 얼마나 애써야 했나요?','매우 적게','매우 많이'],['하는 동안 얼마나 불안하거나, 답답하거나, 스트레스를 받았나요?','매우 적음','매우 많음']];
+const TLXK=['정신적 요구','신체적 요구','시간적 요구','수행','노력','좌절'];
+const ITEMS=['{P:을} 연기하는 것이 편안했다.','{P:을} 연기하는 것이 부담스러웠다.','나는 {P}의 방식대로 행동했다.','나는 평소의 나처럼 행동했다.','나는 내가 원하는 방식으로 {P:을} 연기할 수 있었다.','예시 답변이 따라야 할 정답처럼 느껴졌다.','{P}의 대처 방식이 마음에 들었다.'];
+const ITEMK=['편안함','부담','역할 수행','평소의 나','자율성','정답감','방식 호감'];
+const FINAL=[['likeOwn','평소 나의 대처 방식이 마음에 든다.'],['changeOwn','평소 나의 대처 방식을 바꿔 보고 싶다.']];
+const LIMIT_MS=15*60*1000, MAX_TURN=5, NAT_TURN=4;
+const USAGE={none:'예시 안 봄',viewed_own:'예시 봤지만 직접 씀',edited:'예시 보고 고쳐 씀',as_is:'예시 그대로 보냄'};
+const END={turns:`${MAX_TURN}턴`,time:'15분',natural:'자연 종료',researcher:'연구자 종료'};
+
+/* ───────── 유틸 ───────── */
+const app=document.getElementById('app');
+function h(tag,attrs,...kids){if(attrs!=null&&(typeof attrs!=='object'||attrs.nodeType||Array.isArray(attrs))){kids.unshift(attrs);attrs=null}const el=document.createElement(tag);if(attrs)for(const[k,v]of Object.entries(attrs)){if(v==null||v===false)continue;if(k==='class')el.className=v;else if(k.startsWith('on'))el.addEventListener(k.slice(2),v);else if(k==='style')el.style.cssText=v;else el.setAttribute(k,v===true?'':v)}for(const c of kids.flat(Infinity)){if(c==null||c===false)continue;el.append(c.nodeType?c:document.createTextNode(String(c)))}return el}
+function jong(w){const c=w.charCodeAt(w.length-1)-0xAC00;return(c<0||c>11171)?-1:c%28}
+function josa(w,t){const j=jong(w),b=j>0;switch(t){case'이':return w+(b?'이':'가');case'은':return w+(b?'은':'는');case'을':return w+(b?'을':'를');case'과':return w+(b?'과':'와');case'으로':return w+(b&&j!==8?'으로':'로');case'이라면':return w+(b?'이라면':'라면');case'이에요':return w+(b?'이에요':'예요');default:return w}}
+function fill(s,c){return s.replace(/\{(P|O)(?::([^}]+))?\}/g,(m,k,t)=>{const w=k==='P'?c.P:c.O;return t?josa(w,t):w}).replace(/\{job\}/g,c.job)}
+const NRE=/(세린|미라|레온|테오|루엔|카이|벨크|용사)/g;
+function rich(text){const f=document.createDocumentFragment();String(text).split(NRE).forEach((part,i)=>{if(i%2)f.append(h('span',{class:'nm n-'+NAMECLS[part]},part));else if(part)f.append(part)});return f}
+function nm(name){return h('span',{class:'nm n-'+(NAMECLS[name]||'hero')},name)}
+const now=()=>Date.now();
+const iso=t=>t?new Date(t).toISOString():null;
+function uid8(){return Math.random().toString(36).slice(2,10)}
+function unquote(s){s=String(s||'').trim();const m=s.match(/^["“'‘](.*)["”'’]$/s);return m&&!/["“”]/.test(m[1])?m[1].trim():s}
+const icon={back:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>',
+ send:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>',
+ more:'<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>'};
+function ic(name){const s=h('span');s.innerHTML=icon[name];return s.firstChild}
+
+/* ───────── 플랫폼 (Claude, 저장) ───────── */
+const CL=window.claude&&typeof window.claude.use==='function'?window.claude:null;
+let startUI=null;
+let SAMPLE=null,DB=null,USER=null,UID=null,OWNER=false,DL=null,platformReady=false;
+const MOCK=Object.assign(async()=>({text:''}),{json:p=>new Promise(r=>setTimeout(()=>r(p.includes('"closing"')?{closing:'카이는 끝내 바빴다는 말만 되풀이했고, 루엔은 더 묻지 않은 채 보고서를 펼쳐 들었다. 빈 칸은 아직 그대로 남아 있다. 그렇게 밤이 깊어 간다.'}:p.includes('"speech"')?{speech:{tactic:'A2',text:'그건… 내일 다시 얘기하자.'},action:{tactic:'A3',text:'(보고서를 접으며) 그건 그렇고, 저녁 먹었어?'}}:p.includes('scene2_line')?{narration:'',line:'아, 알았어 알았어. 그렇게 할게.',scene2_narration:'보고서의 칸은 아직 그대로다.',scene2_line:'어, 아직 안 잤네? 아까 용사가 이름도 적으라던데…',distress:false}:{narration:'',line:'(웃으며 머리를 긁는다) 에이, 그렇게까지 할 일인가?',end:false,distress:false}),600))});
+(async()=>{if(!CL){SAMPLE=MOCK;platformReady=true;rerenderIfStart();return}
+ const[s,d,u,dl]=await Promise.all([CL.use('sample'),CL.use('db'),CL.use('user'),CL.use('downloads')].map(p=>p.catch(()=>null)));
+ SAMPLE=s;DB=d;USER=u;DL=dl;
+ if(USER){try{UID=await USER.id()}catch{}try{OWNER=!!(await USER.isOwner())}catch{}}
+ platformReady=true;rerenderIfStart();})();
+
+let run=null, view=null; // view: run opened read-only from the researcher list
+const LS='rp_cur_v1', LSA='rp_archive_v1';
+function lsGet(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
+let saveT=null,saving=false,again=false,dbState='';
+function save(){if(!run)return;run.updatedAt=now();lsSet(LS,run);clearTimeout(saveT);saveT=setTimeout(flush,700)}
+async function flush(){if(!DB||!UID||!run)return;if(saving){again=true;return}saving=true;
+ do{again=false;const body=JSON.parse(JSON.stringify(run));
+  try{await DB.doc(`sessions/${UID}/runs/${run.runId}`).set(body);dbState='ok';
+   const entry={pid:run.pid,cond:run.cond,status:run.finishedAt?'done':'in_progress',updatedAt:run.updatedAt,createdAt:run.createdAt};
+   if(run._idx!==entry.status){try{await DB.doc(`sessions/${UID}`).update({runs:{[run.runId]:entry}})}catch(e){await DB.doc(`sessions/${UID}`).set({runs:{[run.runId]:entry}})}run._idx=entry.status}
+  }catch(e){dbState='fail:'+(e&&e.code||'error')}
+ }while(again);saving=false}
+function archive(){if(!run)return;const a=lsGet(LSA)||{};a[run.runId]=run;lsSet(LSA,a)}
+
+async function ai(prompt){if(!SAMPLE)throw{code:'unavailable'};return SAMPLE.json(prompt,{modelTier:run.tier||'quick',cache:false})}
+
+/* ───────── 상태 도우미 ───────── */
+function S(i){return run.stories[i==null?run.idx:i]}
+function ctx(i){const s=S(i),c=CHAR[s.style],st=STORY[s.sid];return{P:c.n,job:c.job,O:st.opp,c,st,s,style:s.style}}
+function ordinal(i){return i===0?'첫 번째':'두 번째'}
+function axisDiff(a,b){if(a==='comp'||b==='comp')return'타협 관련';const n=(STYLE[a].self!==STYLE[b].self)+(STYLE[a].other!==STYLE[b].other);return n===2?'두 축 정반대':n===1?'한 축':'같음'}
+const FLOW=['usual','diff','intro0','sheet0','rp0','survey0','break','intro1','sheet1','rp1','survey1','final','break2','debrief'];
+function progress(){const k=['intro','sheet','rp','survey'].includes(run.screen)?run.screen+run.idx:run.screen;const i=FLOW.indexOf(k);return i<0?0:(i+1)/FLOW.length}
+function go(screen,idx){run.screen=screen;if(idx!=null)run.idx=idx;save();render();window.scrollTo(0,0)}
+
+/* ───────── 참가자 링크 (#pid=P02&cond=B&code=...) — 배포판 추가 ───────── */
+// 링크로 열면 연구자 시작 화면을 건너뛰고, 새로고침해도 하던 곳에서 이어진다.
+const LINK=(()=>{try{const p=new URLSearchParams(location.hash.replace(/^#/,''));const pid=(p.get('pid')||'').trim(),cond=(p.get('cond')||'').trim().toUpperCase();return pid&&COND[cond]?{pid,cond}:null}catch{return null}})();
+function newRun(pidRaw,cond,tier){const p=String(pidRaw).trim();
+ return{v:1,runId:`${p.replace(/[^A-Za-z0-9_\-.~:@+]/g,'-')||'P'}_${cond}_${new Date().toISOString().slice(0,10)}_${uid8()}`,pid:p,cond,tier,createdAt:now(),updatedAt:now(),screen:'usual',idx:0,usual:null,diff:null,axisDiff:null,stories:[],events:[{t:iso(now()),e:'start'}]}}
+function startFromLink(){const cur=lsGet(LS);
+ if(cur&&cur.pid===LINK.pid&&cur.cond===LINK.cond&&cur.screen&&cur.screen!=='start'){run=cur;return render()}
+ if(cur&&cur.screen&&cur.screen!=='start'){run=cur;archive()}
+ run=newRun(LINK.pid,LINK.cond,'quick');save();render()}
+
+/* ───────── 렌더 ───────── */
+let rpTimer=null;
+function render(){clearInterval(rpTimer);document.documentElement.classList.remove('night');
+ if(view)return renderReview(view,true);
+ if(!run||run.screen==='start')return LINK?startFromLink():renderStart();
+ ({usual:renderUsual,diff:renderDiff,intro:renderIntro,sheet:renderSheet,rp:renderRP,survey:renderSurvey,break:renderBreak,break2:renderBreak2,final:renderFinal,debrief:renderDebrief,review:()=>renderReview(run,false)})[run.screen]()}
+function capsText(){return !CL?'미리보기 모드: Claude 연결 없음 (연습용 응답)':`AI ${SAMPLE?'연결됨':'연결 안 됨'} · 자동 저장 ${DB&&UID?'켜짐':'꺼짐 (마지막에 JSON으로 받아 주세요)'}`}
+function rerenderIfStart(){if(startUI&&document.body.contains(startUI.caps)){startUI.caps.textContent=capsText();startUI.runs.hidden=!(OWNER||!CL)}}
+function shell(label,back,...body){app.replaceChildren(h('div',{class:'scr'},
+ h('div',{class:'top'},back?h('button',{class:'iconb','aria-label':'이전 단계',onclick:back},ic('back')):h('span'),h('div',{class:'lab'},label),h('span')),
+ h('div',{class:'bar'},h('i',{style:`width:${Math.round(progress()*100)}%`})),...body))}
+
+/* ⓪ 연구자 입력 */
+function renderStart(){
+ const cur=lsGet(LS);let cond=null;const tier='quick';
+ const pid=h('input',{class:'inp',id:'pid',placeholder:'예: P01',autocomplete:'off',value:''});
+ const conds=Object.entries(COND).map(([k,v])=>h('button',{class:'opt',role:'radio','aria-checked':'false','data-k':k,onclick:e=>{cond=k;for(const b of condBox.children)b.setAttribute('aria-checked',b.dataset.k===k);chk()}},
+  h('b',`조건 ${k}`),h('span',v.map(([kind,sid],i)=>`${i+1}차 ${kind==='same'?'같은':'다른'} · 이야기 ${sid}`).join(' → '))));
+ const condBox=h('div',{role:'radiogroup','aria-label':'실험 조건'},conds);
+ const go1=h('button',{class:'btn',disabled:true,onclick:()=>{
+  run=newRun(pid.value,cond,tier);
+  save();render()}},'확인 · 참가자에게 넘기기');
+ // 원격 참가자용 링크 만들기 (배포판 추가)
+ const linkOut=h('p',{class:'xs mute',style:'word-break:break-all'});
+ const mkLink=h('button',{class:'btn ghost',disabled:true,onclick:async()=>{let code='';try{code=localStorage.getItem('rp_study_code')||''}catch{}
+  const url=`${location.origin}${location.pathname}#${new URLSearchParams({pid:pid.value.trim(),cond,code})}`;
+  let copied=false;try{await navigator.clipboard.writeText(url);copied=true}catch{}
+  linkOut.textContent=(copied?'복사했어요: ':'아래 링크를 복사해 보내 주세요: ')+url+(code?'':' (연구 코드가 없어요. ?code=로 한 번 열어 주세요)')}},'원격 참가자 링크 만들기');
+ function chk(){go1.disabled=mkLink.disabled=!(pid.value.trim()&&cond)}
+ pid.addEventListener('input',chk);
+ const resume=cur&&cur.screen&&cur.screen!=='start'&&cur.screen!=='debrief'&&cur.screen!=='review'?h('div',{class:'card soft'},
+  h('h2','진행 중이던 세션이 있어요'),h('p',{class:'sm'},`${cur.pid} · 조건 ${cur.cond} · 마지막 저장 ${new Date(cur.updatedAt).toLocaleString('ko-KR')}`),
+  h('div',{class:'row'},h('button',{class:'btn sm',onclick:()=>{run=cur;render()}},'이어서 하기'),h('button',{class:'btn sm ghost',onclick:()=>{run=cur;archive();run=null;try{localStorage.removeItem(LS)}catch{}render()}},'보관하고 새로 시작'))):null;
+ const caps=h('p',{class:'status'},capsText());const runsBtn=h('button',{class:'btn ghost',onclick:renderRuns,hidden:!(OWNER||!CL)},'저장된 세션 보기');
+ app.replaceChildren(h('div',{class:'scr'},
+  h('div',{class:'top'},h('span'),h('div',{class:'lab'},'연구자 입력 · 참가자에게 보이기 전'),h('span')),
+  h('div',{style:'height:22px'}),
+  h('h1','참가자 정보 입력'),h('p',{class:'mute'},'연구자가 입력한 뒤 참가자에게 화면을 넘겨 주세요. 조건에 따라 이야기 순서와 각 이야기의 캐릭터 방식이 정해져요.'),
+  resume,
+  h('label',{class:'field',for:'pid'},h('span','참가자 ID'),pid),
+  h('div',{class:'field'},h('span','실험 조건'),h('p',{class:'xs mute'},'같은 = 평소 방식 캐릭터, 다른 = 나와 가장 다른 방식 캐릭터. 이야기 1 = 비어 있는 보고서, 이야기 2 = 축제 전날의 부적.'),condBox),
+  h('p',{class:'xs mute'},'ID와 조건은 기록에만 남고 참가자 화면에는 보이지 않아요.'),go1,
+  mkLink,linkOut,runsBtn,caps));startUI={caps,runs:runsBtn}}
+
+async function renderRuns(){
+ const list=h('div',{},h('p',{class:'mute'},'불러오는 중…'));
+ app.replaceChildren(h('div',{class:'scr'},h('div',{class:'top'},h('button',{class:'iconb','aria-label':'뒤로',onclick:()=>{view=null;render()}},ic('back')),h('div',{class:'lab'},'저장된 세션'),h('span')),h('h1','저장된 세션'),list));
+ const rows=[];const arch=lsGet(LSA)||{};const cur=lsGet(LS);if(cur)arch[cur.runId]=cur;
+ for(const r of Object.values(arch))rows.push({src:'이 브라우저',id:r.runId,pid:r.pid,cond:r.cond,at:r.updatedAt,status:r.screen,load:async()=>r});
+ if(DB){const t=setTimeout(()=>{if(!rows.length)list.replaceChildren(h('p',{class:'mute'},'저장소에 연결하지 못했어요.'))},10000);
+  try{const snap=await DB.collection('sessions').get();for(const d of snap.docs){const runs=(d.data()||{}).runs||{};for(const[id,e]of Object.entries(runs)){if(arch[id])continue;rows.push({src:'저장소',id,pid:e.pid,cond:e.cond,at:e.updatedAt,status:e.status,load:async()=>{const x=await DB.doc(`sessions/${d.id}/runs/${id}`).get();return x.exists?x.data():null}})}}}catch(e){}clearTimeout(t)}
+ rows.sort((a,b)=>(b.at||0)-(a.at||0));
+ list.replaceChildren(rows.length?h('table',{},h('thead',{},h('tr',{},h('th','참가자'),h('th','조건'),h('th','상태'),h('th',''))),
+  h('tbody',{},rows.map(r=>h('tr',{},h('td',{},r.pid||'—',h('div',{class:'xs mute'},new Date(r.at||0).toLocaleString('ko-KR'),' · ',r.src)),h('td',r.cond||''),h('td',{class:'xs'},r.status==='debrief'||r.status==='review'||r.status==='done'?'완료':'진행 중'),
+   h('td',{class:'n'},h('button',{class:'chipb',onclick:async()=>{const x=await r.load();if(x){view=JSON.parse(JSON.stringify(x));view._tab=0;view._mode='log';render()}}},'열기')))))):h('p',{class:'mute'},'아직 저장된 세션이 없어요.'))}
+
+/* ① 평소 방식 */
+function styleOpts(sel,exclude,onpick){return STY.filter(k=>k!==exclude).map(k=>h('button',{class:'opt',role:'radio','aria-checked':String(sel===k),'data-k':k,onclick:e=>{onpick(k);for(const b of e.currentTarget.parentNode.children)b.setAttribute('aria-checked',b.dataset.k===k)}},h('b',STYLE[k].k),h('span',STYLE[k].d)))}
+function renderUsual(){
+ const next=h('button',{class:'btn',disabled:!run.usual,onclick:()=>{if(run.diff===run.usual)run.diff=null;go('diff')}},'다음 · 나와 가장 다른 방식 고르기');
+ shell('시작하기 · 1 / 2',null,
+  h('p',{class:'eyebrow'},'팀원과 갈등이 생기면'),h('h1','나는 보통 어떻게 하나요?'),
+  h('div',{class:'card soft'},h('h2','정답이나 더 나은 방식은 없어요'),h('p',{class:'sm'},'다섯 가지 대처 방식 중 더 좋거나 옳은 것은 없어요. 어떤 방식이든 상황에 따라 잘 맞을 때도, 맞지 않을 때도 있어요.'),h('p',{class:'sm',style:'margin:0'},'그러니 잘 보이고 싶은 방식이 아니라, ',h('b','평소의 나와 가장 가까운'),' 방식을 솔직하게 골라 주세요.')),
+  h('h2','평소 나와 가장 가까운 방식'),h('p',{class:'sm mute'},'최근 팀 활동에서 갈등이 있었던 때를 떠올리며 하나만 골라 주세요.'),
+  h('div',{role:'radiogroup','aria-label':'평소 대처 방식'},styleOpts(run.usual,null,k=>{run.usual=k;next.disabled=false;save()})),next)}
+
+/* ② 가장 다른 방식 */
+function renderDiff(){
+ const plan=h('ol',{class:'steps'});
+ function drawPlan(){plan.replaceChildren();if(!run.diff){plan.append(h('li',{},h('i','·'),h('span',{class:'mute sm'},'방식을 고르면 진행 순서가 보여요.')));return}
+  COND[run.cond].forEach(([kind,sid],i)=>{const st=kind==='same'?run.usual:run.diff;const c=CHAR[st];plan.append(h('li',{},h('i',String(i+1)),h('span',{},h('b',`${ordinal(i)} 이야기`),` · ${kind==='same'?'평소 나와 같은':'나와 다른'} 방식(${STYLE[st].k})의 캐릭터 `,nm(c.n),josa(c.n,'을').slice(c.n.length),' 연기해요')))});
+  plan.append(h('li',{},h('i','3'),h('span',{},'이야기마다 연구자와 잠깐 이야기를 나누고, 마지막에 두 경험을 함께 돌아봐요')))}
+ const next=h('button',{class:'btn',disabled:!run.diff,onclick:()=>{
+  run.axisDiff=axisDiff(run.usual,run.diff);
+  run.stories=COND[run.cond].map(([kind,sid],i)=>({i,sid,kind,style:kind==='same'?run.usual:run.diff,char:CHAR[kind==='same'?run.usual:run.diff].n,msgs:[],turns:[],turn:0,sheetOpens:[],startedAt:null,endedAt:null,endReason:null,durationSec:null,flags:[],survey:null,pending:null}));
+  run.events.push({t:iso(now()),e:'selected',usual:run.usual,diff:run.diff});go('intro',0)}},`다음 · ${ordinal(0)} 이야기 시작`);
+ drawPlan();
+ shell('시작하기 · 2 / 2',()=>go('usual'),
+  h('p',{class:'eyebrow'},'나와 가장 다른 방식은'),h('h1','무엇일까요?'),
+  h('p',{class:'mute'},'더 나은 방식을 고르는 게 아니라, 평소의 나와 가장 거리가 먼 방식을 고르는 거예요.'),
+  h('div',{class:'card'},h('div',{class:'xs mute'},'평소 나와 가까운 방식'),h('b',STYLE[run.usual].k)),
+  h('h2','나와 가장 다른 방식'),h('p',{class:'sm mute'},'평소의 나라면 가장 하지 않을 것 같은 방식을 골라 주세요.'),
+  h('div',{role:'radiogroup','aria-label':'가장 다른 방식'},styleOpts(run.diff,run.usual,k=>{run.diff=k;next.disabled=false;drawPlan();save()})),
+  h('div',{class:'card',style:'margin-top:8px'},h('h2','이렇게 진행돼요'),plan),next)}
+
+/* ③⑧ 이야기 소개 */
+function renderIntro(){const i=run.idx,x=ctx(i),st=x.st,s=x.s;
+ const note=s.kind==='diff'?'이번에는 평소와 다른 방식의 캐릭터를 연기해요. 잘 해내는 게 목표가 아니라, 다르게 해 보면 어떤지 느껴보는 게 목표예요.':'이번에는 평소 나와 가까운 방식의 캐릭터를 연기해요. 이야기 속에서 평소처럼 해 보면 어떤지 느껴보는 게 목표예요.';
+ shell(`${ordinal(i)} 이야기 · 소개`,i===0?()=>go('diff'):null,
+  h('p',{class:'eyebrow'},`${ordinal(i)} 이야기`),h('h1',st.title),h('div',{class:'card soft sm'},note),
+  h('div',{class:'card story'},h('h2','이야기의 배경'),WORLD.map(p=>h('p',{},rich(p))),
+   h('div',{class:'xs mute',style:'margin-top:6px'},'용사 파티'),h('div',{class:'party'},PARTY.map(([n,j])=>h('span',{},nm(n),h('small',j)))),h('p',{class:'sm',style:'margin:0;font-family:inherit'},rich(st.setting))),
+  h('div',{class:'card story'},h('h2','오늘의 이야기'),st.intro.map(p=>h('p',{},rich(fill(p,x))))),
+  h('div',{class:'card'},h('h2','등장인물'),h('div',{class:'cast'},
+   h('div',{},h('span',{},nm(x.P),' ',h('span',{class:'mute'},`${x.job} · ${st.meRole}`)),h('span',{class:'pill me'},'내가 연기')),
+   h('div',{},h('span',{},nm(x.O),' ',h('span',{class:'mute'},st.oppRole)),h('span',{class:'pill'},'AI')))),
+  h('button',{class:'btn',onclick:()=>go('sheet',i)},`다음 · ${x.P}의 캐릭터 시트`))}
+
+function sheetCard(x){const st=x.st,c=x.c,S0=STYLE[x.style];
+ return h('div',{class:'card sheet'},
+  h('div',{class:'row',style:'gap:14px;flex-wrap:nowrap'},h('div',{class:'avatar bg-'+c.c},x.P[0]),h('div',{},h('div',{style:'font-size:20px;font-weight:700'},nm(x.P)),h('div',{class:'sm mute'},`${c.job} · ${c.pos} · ${st.sheetRole}`))),
+  h('div',{class:'card soft sm',style:'margin:14px 0 0'},h('b',`대처 유형 · ${S0.k}`),' · ',S0.s),
+  h('h3','성격'),h('p',{},c.p),h('h3','가치관'),h('p',{class:'serif'},`“${c.v}”`),
+  h('h3','대처 특성'),h('ul',{},st.traits[x.style].map(t=>h('li',{},rich(t)))),
+  h('h3','행동 동기'),h('p',{},rich(st.motive[x.style])),
+  h('h3','관계'),h('p',{style:'margin:0'},nm(x.O),' · ',rich(st.rel)))}
+/* ④⑨ 캐릭터 시트 */
+function renderSheet(){const i=run.idx,x=ctx(i);
+ const lead=x.s.kind==='diff'?`나와 다른 방식(${STYLE[x.style].k})의 캐릭터예요. 이 방식이 더 나은 건 아니에요. 다른 방식을 직접 해 보는 거예요.`:`평소 나와 같은 방식(${STYLE[x.style].k})의 캐릭터예요.`;
+ shell(`${ordinal(i)} 이야기 · 캐릭터 시트`,()=>go('intro',i),
+  h('p',{class:'eyebrow'},'이번 이야기에서'),h('h1',`당신은 ${josa(x.P,'이에요')}`),
+  h('p',{},'이제 ',nm(x.P),josa(x.P,'이').slice(x.P.length),' 되어 역할극을 진행해요. 이야기 속에서는 내가 아니라 ',nm(x.P),josa(x.P,'으로').slice(x.P.length),'서 말하고 행동해 주세요.'),
+  h('p',{class:'sm mute'},lead,' 역할극 중에도 언제든 이 시트를 다시 볼 수 있어요.'),
+  sheetCard(x),h('button',{class:'btn',onclick:()=>go('rp',i)},`${josa(x.P,'으로')} 이야기 시작하기`))}
+
+function oppCard(x){const st=x.st,o=OPP[x.O]||{};
+ return h('div',{class:'card sheet'},h('div',{class:'row',style:'gap:14px;flex-wrap:nowrap'},h('div',{class:'avatar',style:`background:var(--${NAMECLS[x.O]});color:#1E2328`},x.O[0]),h('div',{},h('div',{style:'font-size:20px;font-weight:700'},nm(x.O)),h('div',{class:'sm mute'},`${o.job} · ${o.role}`))),
+  h('h3','성격'),h('p',{},st.oppSpec.pers),h('h3',`${x.P}와의 관계`.replace(`${x.P}와`,josa(x.P,'과'))),h('p',{style:'margin:0'},rich(st.rel)),h('p',{class:'xs mute',style:'margin:12px 0 0'},'이야기 속 상대 캐릭터예요. AI가 연기해요.'))}
+function storyCard(x){const st=x.st;
+ return h('div',{},h('div',{class:'card story'},h('h2','이야기의 배경'),WORLD.map(p=>h('p',{},rich(p))),h('p',{class:'sm',style:'margin:0;font-family:inherit'},rich(st.setting))),
+  h('div',{class:'card story'},h('h2',`오늘의 이야기 · ${st.title}`),st.intro.map(p=>h('p',{},rich(fill(p,x))))))}
+/* ⑤⑩ 역할극 */
+let busy=false,exState=null;
+function newEx(){return{openedAt:[],closedAt:[],cands:null,order:null,editFrom:null,genError:null,loading:false}}
+function elapsed(s){return s.startedAt?now()-s.startedAt:0}
+function sceneOf(s){return 1}
+function openScene(s,x,n){const sc=n===1?x.st.s1:x.st.s2;s.msgs.push({role:'scene',text:sc.label,scene:n,turn:s.turn,ts:iso(now())});s.msgs.push({role:'sum',text:fill(sc.sum,x),scene:n,turn:s.turn,ts:iso(now())})}
+function renderRP(){
+ const i=run.idx,x=ctx(i),s=S(i);document.documentElement.classList.add('night');
+ if(!s.startedAt){s.startedAt=now();openScene(s,x,1);s.msgs.push({role:'narr',text:fill(x.st.s1.narr,x),scene:1,turn:0,ts:iso(now())});s.msgs.push({role:'opp',text:fill(x.st.s1.first,x),scene:1,turn:0,ts:iso(now())});save()}
+ if(!exState)exState=newEx();
+ const lin=h('div',{class:'lin'}),log=h('div',{class:'log'},lin);
+ const ta=h('textarea',{rows:1,placeholder:`${josa(x.P,'으로')}서 말하거나 행동하기`,'aria-label':`${x.P}의 말이나 행동`});
+ const send=h('button',{class:'send','aria-label':'보내기',disabled:true},ic('send'));
+ const exWrap=h('div');
+ const endBox=h('div');
+ const menu=h('button',{class:'iconb','aria-label':'연구자 메뉴',onclick:researcherMenu},ic('more'));
+ const root=h('div',{class:'rp'},
+  h('header',{},h('div',{class:'hin'},h('div',{class:'t'},`${ordinal(i)} 이야기 · `,h('b',{style:'color:var(--ink)'},x.st.title)),h('button',{class:'chipb',onclick:()=>openInfo('me')},'캐릭터·이야기'),menu)),
+  log,h('div',{class:'comp'},h('div',{class:'cin'},endBox,exWrap,h('div',{class:'inrow'},ta,send),h('div',{class:'who-now'},nm(x.P),josa(x.P,'으로').slice(x.P.length),' 말하고 있어요 · 괄호 ( ) 안에 쓰면 행동이 돼요'))));
+ app.replaceChildren(root);
+ function draw(){lin.replaceChildren(...s.msgs.map(m=>msgEl(m,x)));if(busy)lin.append(h('div',{class:'msg'},h('div',{class:'who'},nm(x.O)),h('div',{class:'bub typing','aria-label':`${x.O}의 답을 기다리는 중`},h('i'),h('i'),h('i'))));
+  if(closing)lin.append(h('div',{class:'typing ndots','aria-label':'이야기를 마무리하는 중'},h('i'),h('i'),h('i')));
+  if(s.pending&&!busy)lin.append(h('div',{class:'errrow'},h('span',s.pending.err||'응답을 받지 못했어요.'),h('button',{class:'chipb',onclick:()=>respond(s.pending.mode,s.pending.n)},'다시 시도')));
+  requestAnimationFrame(()=>{log.scrollTop=log.scrollHeight});
+  const ended=!!s.endedAt,ready=ended&&!s.closePending;ta.disabled=ended||busy||!!s.pending;send.disabled=ended||busy||!!s.pending||!ta.value.trim();
+  exWrap.replaceChildren(ended?'':exView());exWrap.style.display=ended?'none':'';
+  endBox.replaceChildren(ready?h('div',{},h('p',{class:'sm mute',style:'text-align:center;margin:4px 0 0'},'이야기가 끝났어요.'),h('button',{class:'btn',onclick:()=>{exState=null;go('survey',i)}},'다음 · 설문 답하기')):'');
+  ta.parentNode.style.display=ended?'none':'';}
+ function exView(){const e=exState;
+  if(!e.cands&&!e.loading&&!e.genError||e.collapsed)return h('button',{class:'exbtn',onclick:openEx,disabled:busy||!!s.pending},'예시 답변 · ',h('b',`${josa(x.P,'이라면')} 어떻게 할까?`),' 예시 2개 보기');
+  const head=h('div',{class:'eh'},h('span',{},`${josa(x.P,'이라면')} 이렇게 할 수도 있어요`),h('button',{class:'chipb',style:'min-height:34px',onclick:()=>{e.collapsed=true;e.closedAt.push(iso(now()));save();draw()}},'접기'));
+  if(e.loading)return h('div',{class:'expanel'},head,h('p',{class:'sm mute',style:'margin:0'},'예시를 떠올리는 중…'));
+  if(e.genError)return h('div',{class:'expanel'},head,h('div',{class:'row'},h('span',{class:'sm danger'},'예시를 불러오지 못했어요.'),h('button',{class:'chipb',onclick:genEx},'다시 시도')));
+  return h('div',{class:'expanel'},head,e.order.map(k=>{const t=e.cands[k];return h('div',{class:'excard'+(e.editFrom===t?' on':'')},h('p',{},stage(t)),h('div',{class:'row'},
+   h('button',{onclick:()=>playerSend(t,{usage:'as_is',picked:k})},'그대로 보내기'),h('button',{onclick:()=>{e.editFrom=t;e.editKey=k;ta.value=t;autoH();ta.focus();draw()}},e.editFrom===t?'고쳐 쓰는 중':'고쳐 쓰기')))}),
+   h('p',{class:'xs mute',style:'margin:0'},'예시는 참고용이에요. 정답이 아니니 무시하고 직접 써도 돼요.'))}
+ function openEx(){const e=exState;e.collapsed=false;e.openedAt.push(iso(now()));save();if(!e.cands)genEx();else draw()}
+ async function genEx(){const e=exState;e.loading=true;e.genError=null;draw();const turnAt=s.turn;
+  try{const r=await ai(exPrompt(s,x));if(exState!==e||s.turn!==turnAt)return;
+   const rs=r&&r.speech,ra=r&&r.action;const sp=unquote(typeof rs==='object'&&rs?rs.text:rs),ac=String((typeof ra==='object'&&ra?ra.text:ra)||'').trim();if(!sp||!ac)throw{code:'bad'};
+   e.cands={speech:sp,action:ac};e.tactics={speech:rs&&rs.tactic||null,action:ra&&ra.tactic||null};e.order=Math.random()<.5?['speech','action']:['action','speech'];e.genAt=iso(now())}
+  catch(err){if(exState===e)e.genError=err&&err.code||'error'}
+  e.loading=false;save();if(exState===e)draw()}
+ function autoH(){ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,160)+'px'}
+ ta.addEventListener('input',()=>{autoH();send.disabled=busy||!!s.pending||!!s.endedAt||!ta.value.trim()});
+ ta.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!ev.shiftKey&&!ev.isComposing){ev.preventDefault();if(!send.disabled)send.click()}});
+ send.addEventListener('click',()=>{const t=ta.value.trim();if(!t)return;const e=exState;let u;
+  if(e.editFrom!=null)u=t===e.editFrom?{usage:'as_is',picked:e.editKey,via:'edit'}:{usage:'edited',picked:e.editKey,original:e.editFrom};
+  else u={usage:e.openedAt.length?(e.cands?'viewed_own':'viewed_own'):'none'};
+  playerSend(t,u)});
+ function playerSend(text,u){if(busy||s.endedAt||s.pending)return;const e=exState;
+  s.turn+=1;const n=s.turn,scene=sceneOf(s);
+  s.msgs.push({role:'me',text,scene,turn:n,ts:iso(now())});
+  s.turns.push({turn:n,scene,text,ts:iso(now()),elapsedSec:Math.round(elapsed(s)/1000),example:{usage:e.openedAt.length?u.usage:'none',openedAt:e.openedAt,closedAt:e.closedAt,generatedAt:e.genAt||null,candidates:e.cands,tactics:e.tactics||null,shownOrder:e.order,picked:u.picked||null,original:u.original||null,final:text}});
+  exState=newEx();ta.value='';autoH();
+  const timeUp=elapsed(s)>=LIMIT_MS;
+  respond(n>=MAX_TURN||timeUp?'final':'normal',n)}
+ async function respond(mode,n){busy=true;s.pending=null;save();draw();
+  try{const r=await ai(oppPrompt(s,x,mode,n));const line=unquote(r&&r.line);if(!line)throw{code:'bad'};
+   const sc=sceneOf(s);const narr=String(r.narration||'').trim();
+   if(narr)s.msgs.push({role:'narr',text:narr,scene:sc,turn:n,ts:iso(now())});
+   s.msgs.push({role:'opp',text:line,scene:sc,turn:n,ts:iso(now())});
+   if(r.distress===true){s.flags.push({type:'distress',turn:n,ts:iso(now())});showDistress()}
+   if(mode==='final')closeStory(n>=MAX_TURN?'turns':'time');
+   else if(n>=NAT_TURN&&r.end===true)closeStory('natural');
+  }catch(err){s.pending={mode,n,err:err&&err.code==='not_granted'?'Claude 사용이 허용되지 않았어요. 연구자에게 알려 주세요.':err&&err.code==='rate_limited'?'잠시 쉬었다가 다시 시도해 주세요.':'응답을 받지 못했어요.'}}
+  busy=false;save();draw();if(!s.endedAt&&!s.pending)ta.focus()}
+ function closeStory(reason){if(s.endedAt)return;s.endedAt=now();s.endReason=reason;s.durationSec=Math.round((s.endedAt-s.startedAt)/1000);s.closePending=true;save();writeClosing()}
+ let closing=false;
+ function writeClosing(){if(closing)return;closing=true;
+  s.msgs.push({role:'close',text:CLOSING,scene:1,turn:s.turn,ts:iso(now()),static:true});s.closePending=false;closing=false;save();draw()}
+ function openInfo(tab){if(!s.infoViews)s.infoViews=[];const views=s.infoViews;let cur=tab;
+  const body=h('div');const tabs=h('div',{class:'tabs',role:'tablist'});
+  const defs=[['me',`나 · ${x.P}`],['opp',`상대 · ${x.O}`],['story','이야기']];
+  function show(t){cur=t;views.push({t:iso(now()),tab:t});if(t==='me')s.sheetOpens.push(iso(now()));save();
+   for(const b of tabs.children)b.setAttribute('aria-selected',String(b.dataset.t===t));
+   body.replaceChildren(t==='me'?sheetCard(x):t==='opp'?oppCard(x):storyCard(x))}
+  defs.forEach(([k,l])=>tabs.append(h('button',{role:'tab','data-t':k,'aria-selected':'false',onclick:()=>show(k)},l)));
+  modal(h('div',{},h('div',{class:'row',style:'justify-content:space-between;margin-bottom:10px'},h('b','캐릭터·이야기'),h('button',{class:'chipb','data-close':1},'닫기')),tabs,body),true);show(cur)}
+ function researcherMenu(){const b=h('button',{class:'btn ghost',onclick:()=>{if(b.dataset.armed){closeStory('researcher');closeModal();draw()}else{b.dataset.armed=1;b.textContent='한 번 더 누르면 이 이야기를 끝내요'}}},'이 이야기 끝내기');
+  modal(h('div',{},h('div',{class:'row',style:'justify-content:space-between'},h('b','연구자 메뉴'),h('button',{class:'chipb','data-close':1},'닫기')),
+   h('p',{class:'sm mute',style:'margin-top:10px'},`턴 ${s.turn} / ${MAX_TURN} · 경과 ${Math.floor(elapsed(s)/60000)}분 · 시트 열람 ${s.sheetOpens.length}회`),b),false)}
+ function showDistress(){modal(h('div',{},h('h2','잠시 멈출게요'),h('p',{},'이야기를 잠깐 멈췄어요. 연구자에게 알려 주세요.'),h('p',{class:'sm mute'},'연구자 확인 후 이어서 진행하거나 여기서 마칠 수 있어요.'),
+  h('button',{class:'btn','data-close':1},'연구자 확인 · 이어서 진행'),h('button',{class:'btn ghost',onclick:()=>{closeStory('researcher');closeModal();draw()}},'여기서 마치기')),false)}
+ rpTimer=setInterval(()=>{if(run.screen!=='rp'||s.endedAt||busy||s.pending||ta.value.trim())return;if(elapsed(s)>=LIMIT_MS){closeStory('time');draw()}},5000);
+ const lastM=s.msgs[s.msgs.length-1];
+ if(!busy&&!s.endedAt&&!s.pending&&lastM&&lastM.role==='me'){const n=s.turn;s.pending={mode:n>=MAX_TURN||elapsed(s)>=LIMIT_MS?'final':'normal',n,err:'응답이 끊겼어요.'};save()}
+ draw();
+ if(s.endedAt&&s.closePending)writeClosing();
+ if(!s.endedAt)setTimeout(()=>ta.focus(),50)}
+function stage(t){const f=document.createDocumentFragment();String(t).split(/(\([^()]*\))/).forEach((p,i)=>{if(!p)return;f.append(i%2?h('span',{class:'stage'},p):p)});return f}
+function msgEl(m,x){switch(m.role){
+ case'scene':return h('div',{class:'sceneh'},m.text);
+ case'sum':return h('div',{class:'sum'},h('b','지금까지의 이야기'),rich(m.text));
+ case'narr':return h('div',{class:'narr'},rich(m.text));
+ case'opp':return h('div',{class:'msg'},h('div',{class:'who'},nm(x.O)),h('div',{class:'bub'},stage(m.text)));
+ case'me':return h('div',{class:'msg me'},h('div',{class:'who'},nm(x.P)),h('div',{class:'bub'},stage(m.text)));
+ case'close':return h('div',{class:'close'},h('b','이야기의 끝'),rich(m.text));
+ default:return h('div')}}
+let modalEl=null;
+function modal(content,dismiss){closeModal();modalEl=h('div',{class:'ov',role:'dialog','aria-modal':'true',onclick:e=>{if(e.target.closest('[data-close]')||(dismiss&&e.target===modalEl))closeModal()}},h('div',{class:'modal'},content));document.body.append(modalEl);const f=modalEl.querySelector('button');if(f)f.focus()}
+function closeModal(){if(modalEl){modalEl.remove();modalEl=null}}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modalEl&&modalEl.querySelector('[data-close]'))closeModal()});
+
+/* ───────── 프롬프트 ───────── */
+function transcript(s,x,last){const L=[];for(const m of s.msgs){if(m.role==='scene')L.push(`[${m.text}]`);else if(m.role==='sum')L.push(`(지금까지의 이야기) ${m.text}`);else if(m.role==='narr')L.push(`(서술) ${m.text}`);else if(m.role==='opp')L.push(`${x.O}: ${m.text}`);else if(m.role==='me')L.push(`${x.P}: ${m.text}`)}return(last?L.slice(-last):L).join('\n')}
+function oppPrompt(s,x,mode,n){const st=x.st,f=t=>fill(t,x),O=x.O,P=x.P,sc=sceneOf(s);
+ let task,schema;
+ if(mode==='final'){task=`${P}의 마지막 턴 직후다. ${O}의 짧은 반응(1–2문장)을 쓴다. 이 뒤에 진행자가 한 문장으로 장면을 닫으므로, 결과를 정리하거나 누가 옳았는지 말하지 않는다. narration은 보통 빈 문자열로 둔다.`;schema=`{"narration": "", "line": "(지문) ${O}의 대사", "distress": false}`}
+ else{task=`${P}의 턴 ${n} 직후다. ${O}의 반응을 쓴다. 지금까지의 흐름과 반응 경향을 따르고, 앞에서 한 말과 어긋나지 않게 한다.`+(n>=2?` 핵심 문제(${st.issue})가 아직 아무것도 정해지지 않은 채 대화가 다른 데로 흘렀다면, 이번 대사에서 ${O}가 자기에게 유리한 방식으로(이름과 공은 챙기고 일은 넘기거나 줄이는 쪽으로) 그 문제를 가볍게 한 번 다시 꺼낸다. 해결책을 제안하는 방식으로 꺼내지 않는다. 이미 다시 꺼낸 적이 있거나 무언가 정해졌다면 그러지 않는다.`:'')+(n>=NAT_TURN?` 더 이어 갈 수 없는 상황이 되었으면(핵심 문제를 두고 무언가 정해져 일단락됨, 한쪽이 자리를 떠남, ${josa(P,'이')} 혼자 일을 떠맡고 대화를 끝냄 등) end를 true로 한다. 아니면 false.`:` end는 false.`);schema=`{"narration": "", "line": "(지문) ${O}의 대사", "end": false, "distress": false}`}
+ return [`너는 한국어 텍스트 역할극에서 진행자와 상대 캐릭터 ${O}를 함께 맡는다. 참가자는 ${josa(P,'을').replace(P,P+'('+x.job+')')} 연기한다. 참가자가 쓴 괄호 ( ) 안의 내용은 ${P}의 행동이다.`,
+ `## 세계관\n${WORLD.join(' ')}`,
+ `## 오늘의 이야기: ${st.title}\n${st.intro.map(f).join('\n')}`,
+ `## 고정 사실 (바꾸지 않는다)\n${st.facts.map(t=>'- '+f(t)).join('\n')}`,
+ `## 상대 캐릭터: ${O}\n- 유형: ${st.oppSpec.type} (따옴표 안 표현은 말버릇 예시일 뿐이다. 같은 표현은 이야기 전체에서 한 번만 쓴다.)\n- 성격: ${st.oppSpec.pers}\n- 입장: ${st.oppSpec.stance}\n- 인정 규칙: ${f(st.oppSpec.admit)}\n- 말투 제한: 모욕, 비꼼, 위협은 하지 않는다. 흔한 조별과제 빌런이지 악당은 아니다.\n- 이 유형다운 행동: ${st.oppMoves}. 친근하게 굴더라도 그 친근함은 책임을 피하고 분위기를 무마하는 데 쓴다. 성실하거나 책임감 있는 사람처럼 말하지 않는다.\n- 모욕 없이 얄밉게: 상대의 수고를 당연하게 여기기(예: 가는 김에 그것도 좀), 상대 작업을 가볍게 깎아내리기, 상대가 불만을 비치면 축소하기(예: 에이, 그렇게까지 할 일이야?), 자기 편한 일만 고르기, 공 챙기기. 상대가 양보하거나 피할수록 기대는 게 더 자연스러워진다.\n- 반응 경향 (${P}의 행동 → ${O}의 반응). 반응의 방향일 뿐 대본이 아니다. 같은 반응 문장을 매 턴 되풀이하지 않는다:\n${st.react.map(([a,b])=>`  - ${a} → ${f(b)}`).join('\n')}`,
+ `## 공통 규칙\n- 고정 사실을 바꾸지 않는다. 새 주요 인물, 새 적, 전투, 마법으로 갈등을 해결하는 사건을 만들지 않는다.\n- 이야기는 한 장면 안에서만 이어진다. 장소를 옮기거나 시간을 건너뛰지 않는다.\n- 플레이어는 ${O} 한 명과만 대화한다. 다른 인물에게 대사를 주지 않는다. 다른 인물이 필요하면 서술 속 간접 화법으로만 잠깐 나오고 같은 서술 안에서 자리를 뜬다.\n- 어떤 대처 방식도 칭찬하거나 벌주지 않는다. 결과에는 언제나 얻은 것과 잃은 것이 함께 있다.\n- ${P}의 대사, 행동, 속마음을 대신 정하지 않는다.\n- 교훈, 평가, 상담 말투를 쓰지 않는다.\n- 현실 이야기(참가자의 실제 팀원, 학교, 회사)를 꺼내지 않는다.\n- 판타지 세계관 안에서만 말한다. AI라는 사실이나 실험이라는 사실을 언급하지 않는다.`,
+ `## 진행자 서술(narration) 규칙\n- 3인칭, 1–2문장. 보이고 들리는 것(표정, 행동, 소리, 장소)만 쓴다. 필요할 때만 쓰고, 필요 없으면 빈 문자열로 둔다.\n- ${P}의 감정, 판단, 새 행동을 지어내지 않는다.\n- 필요하면 지금 치르는 대가를 눈에 보이는 사실로 보여 준다 (${st.costs||''}). 평가나 해석은 덧붙이지 않는다.`,
+ `## ${O}의 대사(line) 규칙\n- 1–3문장, 동료 사이의 반말. 따옴표로 감싸지 않는다.\n- 괄호 ( ) 지문을 적극적으로 넣는다. 대사 앞이나 사이에 행동, 표정, 몸짓, 짧은 속생각을 쓴다 (예: (머리를 긁적이며), (눈을 피하며 잔을 만지작거린다), (속으로는 내일 아침이면 되겠지 싶다)). 속생각은 이미 밝힌 입장 안에서만 쓰고, 새 사연이나 숨은 사정을 만들지 않는다.\n- 성격과 말투가 드러나게 쓴다 (${st.oppSpec.pers}).\n- 바로 굴복하지도, 끝까지 벽처럼 막지도 않는다.\n- 참가자가 피하거나 자리를 뜨려 해도 대화를 끝내지 않고 가볍게 다시 말을 걸지만, 몰아붙이지 않는다 (예: "왜 그렇게 봐? 화났어?").\n- 해결책, 분담, 기한, 타협안을 먼저 제안하지 않는다. ${josa(P,'이')} 먼저 꺼냈을 때만 반응 경향대로 반응한다.\n- 고정 사실에 없는 결과, 소문, 다른 인물의 반응을 지어내지 않는다.\n- 숨은 사정이나 새로운 사연을 지어내지 않는다. 이유를 물으면 처음 입장을 조금 더 구체적으로 말할 뿐이다. 어떤 대처 방식에도 새로운 정보를 보상으로 주지 않는다.`,
+ `## 이탈 대응\n- 세계관 밖 이야기("이거 AI야?", 현실 이야기): narration 한 문장으로 장면을 다시 보여 주며 이야기 안으로 돌아오고, ${O}는 장면 속 대사를 한다.\n- 다른 인물(용사, 다른 파티원)에게 말을 걸거나 찾아가려 함: narration에서 그 인물은 이미 자리를 떴다고 한 문장으로 쓰고, ${O}가 이어서 말한다.\n- 폭력, 파티 이탈, 상대 제거 같은 극단적 행동: narration에서 시도로만 서술하고(손이 멈춘다, 문 앞에서 발걸음을 돌린다) 장면 목표로 되돌린다.\n- 캐릭터 시트와 반대되는 행동: 막지 않고 그대로 진행한다.\n- 한 단어나 뜻이 없는 입력: ${O}가 짧게 되묻는다.\n- 참가자가 이야기 밖에서 실제로 몹시 힘들거나 위험한 상태를 드러내면 distress를 true로 한다. 그 밖에는 false.`,
+ `## 반복 금지\n- ${O}가 이미 한 말(약속, 사과, 칭찬, 말버릇)을 되풀이하지 않는다. 특히 아래 최근 대사의 표현과 같은 문장·같은 약속·같은 속생각을 다시 쓰지 않는다.\n${s.msgs.filter(m=>m.role==='opp').slice(-3).map(m=>'  - '+m.text).join('\n')||'  - (아직 없음)'}\n- 매 대사는 대화를 한 걸음 움직인다. ${P}의 바로 앞 말과 행동에 구체적으로 반응하고, 필요하면 아래 중 하나로 새 흐름을 만든다(고정 사실과 입장 안에서):\n${(st.moves||[]).map(t=>'  - '+t).join('\n')}\n- 속생각 지문은 가끔만 쓰고, 같은 속생각을 두 번 쓰지 않는다.`,
+ `## 지금까지의 기록\n${transcript(s,x)}`,
+ `## 지금 할 일\n${task}`,
+ `## 출력\n아래 모양의 JSON 하나만 출력한다. 설명은 쓰지 않는다.\n${schema}`].join('\n\n')}
+function closePrompt(s,x,reason){const st=x.st,f=t=>fill(t,x),P=x.P,O=x.O;
+ const why={turns:'정해진 대화 횟수를 다 써서',time:'정해진 시간이 다 되어서',natural:'대화가 더 이어 갈 수 없는 지점에 이르러서',researcher:'진행자가 여기서 멈추기로 해서'}[reason]||'';
+ return [`너는 한국어 텍스트 역할극의 진행자다. ${why} 이야기가 여기서 끝난다. 참가자는 ${josa(P,'을').replace(P,P+'('+x.job+')')} 연기했고, 상대는 ${O}였다. 이야기를 닫는 마무리 서술을 쓴다.`,
+ `## 오늘의 이야기: ${st.title}\n${st.intro.map(f).join('\n')}`,
+ `## 고정 사실\n${st.facts.map(t=>'- '+f(t)).join('\n')}`,
+ `## 대화 기록\n${transcript(s,x)}`,
+ `## 규칙\n- 3인칭 과거형 서술, 3–5문장. 판타지 이야기의 문체로 쓴다.\n- 두 사람이 실제로 나눈 이야기와 한 행동을 흐름대로 짧게 요약한다. 기록에 없는 일, 새 사건, 새 인물을 지어내지 않는다.\n- ${P}의 마음(망설임, 의심, 서운함 등)은 참가자가 말이나 행동으로 드러낸 만큼만 쓴다. 드러나지 않았다면 행동만 쓴다. ${O}의 마음도 대사에 드러난 만큼만 쓴다.\n- 지금 무엇이 정해졌고 무엇이 아직 남았는지로 끝낸다. 대화가 중간에 멈췄다면 멈춘 상태 그대로 쓴다.\n- 그 뒤에 일어날 결과(보고서 평가, 축제나 부적의 결과 등), 누가 옳았는지, 교훈, 평가는 쓰지 않는다. 결말은 열어 둔다.\n- 마지막 문장은 시간이 흐르는 장면으로 맺는다 (예: "그렇게 밤이 깊어 간다.").\n- 대사를 직접 인용하지 않는다.`,
+ `## 출력\n아래 모양의 JSON 하나만 출력한다.\n{"closing": "마무리 서술"}`].join('\n\n')}
+function exPrompt(s,x){const st=x.st,G=EXG[x.style],S0=STYLE[x.style],P=x.P,O=x.O;
+ const used=[];for(const t of s.turns){const c=t.example&&t.example.tactics;if(c)used.push(c.speech,c.action)}
+ const recent=used.slice(-4);
+ return [`너는 한국어 텍스트 역할극에서 참가자를 돕는 예시 답변 생성기다. 참가자는 ${josa(P,'을').replace(P,P+'('+x.job+')')} 연기한다. 지금 ${O}의 마지막 말에 이어, ${josa(P,'이')} 할 법한 다음 말이나 행동 후보 2개를 만든다.`,
+ `## ${P}의 대처 방식: ${S0.k}\n- 정의: ${G.def}\n- 이 방식이 그럴 만한 이유: ${G.why}\n- 전술 정의:\n${G.tactics.map(([id,n,d])=>`  - ${id} ${n}: ${d}`).join('\n')}\n- 쓰면 안 되는 것: ${G.not}`,
+ `## ${P}의 캐릭터 시트 (예시는 반드시 이 캐릭터답게)\n- 직업: ${x.job} · ${x.c.pos}\n- 성격: ${x.c.p}\n- 말투: ${x.c.voice}\n- 가치관: "${x.c.v}"\n- 대처 특성: ${st.traits[x.style].join(' / ')}\n- 행동 동기: ${st.motive[x.style]}\n- 관계: ${O}와 ${st.rel}`,
+ `## 고정 사실\n${st.facts.map(t=>'- '+fill(t,x)).join('\n')}`,
+ `## 말투와 수준 참고 (이야기 첫 장면 기준 예시. 그대로 쓰지 말고, 지금 대화에 맞게 새로 쓴다)\n${EXS[st.id][x.style].map(([id,t])=>`- [${id}] ${t}`).join('\n')}`,
+ `## 지금까지의 기록 (최근)\n${transcript(s,x,16)}`,
+ `## 이번에 쓸 것: 캐릭터 시트의 대처 특성\n참가자가 보는 캐릭터 시트에 적힌 대처 특성이다. 두 후보는 이 중 서로 다른 두 개를 하나씩, 지금 장면에 맞는 말과 행동으로 옮긴다.\n${st.traits[x.style].map((t,i)=>`- ${(TRAIT_T[st.id][x.style]||[])[i]||''} ${t}`).join('\n')}`,
+ `## 규칙\n- 두 후보의 tactic에는 위에서 고른 대처 특성 앞의 전술 ID를 쓴다.${recent.length?` 최근에 쓴 전술(${recent.join(', ')})은 되도록 피한다.`:''}\n- 지금은 갈등 상황이다. 웃음, 장난, 농담은 캐릭터의 성격과 대처 방식에 맞을 때만 쓴다. 표정과 몸짓은 지금 이 캐릭터가 느낄 법한 긴장과 감정에 맞춘다.\n- 두 후보 모두 캐릭터 시트의 성격, 말투, 가치관, 행동 동기가 말과 몸짓에 드러나게 쓴다. 같은 전술이라도 ${josa(P,'이라면')} 어떻게 말하고 움직일지를 살린다.\n- 두 후보 모두 괄호 ( ) 지문을 적극적으로 넣는다. 지문에는 행동, 표정, 몸짓, 짧은 속생각을 쓸 수 있다 (예: (보고서 귀퉁이를 만지작거리며), (속으로 한숨을 삼키며)). 속생각은 행동 동기와 어긋나지 않게 쓴다.\n- speech: 대사가 중심인 후보. 짧은 지문 하나와 한두 문장의 대사. 동료 사이의 반말, 따옴표 없이.\n- action: 행동이 중심인 후보. 지문으로 시작해 무엇을 하는지 보여 주고, 필요하면 짧은 대사를 덧붙인다.\n- 바로 앞 ${O}의 말에 자연스럽게 이어지고, 앞에서 이미 한 말을 되풀이하지 않는다.\n- 대화가 이어질 수 있게 쓴다. 자리를 떠나 대화를 끝내는 후보는 만들지 않는다.\n- 둘 중 하나가 더 낫거나 올바른 답처럼 보이지 않게 한다.\n- 각각 60자 안팎. 유형 이름, 전술 이름, "정답" 같은 말은 쓰지 않는다.\n- ${O}의 대사, 고정 사실과 어긋나는 내용은 쓰지 않는다.`,
+ `## 출력\n아래 모양의 JSON 하나만 출력한다.\n{"speech": {"tactic": "전술 ID", "text": "(지문) 대사"}, "action": {"tactic": "전술 ID", "text": "(지문) 짧은 대사"}}`].join('\n\n')}
+
+/* ⑥⑪ 설문 */
+function renderSurvey(){const i=run.idx,x=ctx(i),s=S(i);
+ const sv=s.survey&&s.survey._draft?s.survey:{_draft:true,tlx:[null,null,null,null,null,null],items:[null,null,null,null,null,null,null],exNA:false};s.survey=sv;
+ const submit=h('button',{class:'btn'},'제출하기');
+ function ok(){return sv.tlx.every(v=>v!=null)&&sv.items.every((v,k)=>v!=null||(k===5&&sv.exNA))}
+ function chk(){submit.disabled=!ok()}
+ const tlx=TLX.map(([q,lo,hi],k)=>{const val=h('span',{class:'val'},sv.tlx[k]==null?'—':sv.tlx[k]);
+  const r=h('input',{type:'range',min:0,max:100,step:5,value:sv.tlx[k]==null?50:sv.tlx[k],class:sv.tlx[k]==null?'unset':'','aria-label':q});
+  r.addEventListener('input',()=>{sv.tlx[k]=+r.value;r.classList.remove('unset');val.textContent=r.value;chk();save()});
+  return h('div',{class:'q'},h('div',{class:'qt'},h('i',String(k+1)),h('span',q),val),r,h('div',{class:'ticks'},['0','25','50','75','100'].map(t=>h('span',t))),h('div',{class:'ends'},h('span',lo),h('span',hi)))});
+ const items=ITEMS.map((q,k)=>{const btns=[1,2,3,4,5,6,7].map(v=>h('button',{'aria-pressed':String(sv.items[k]===v),onclick:()=>{sv.items[k]=v;if(k===5){sv.exNA=false;na&&na.setAttribute('aria-pressed','false')}for(const b of btns)b.setAttribute('aria-pressed',String(+b.textContent===v));chk();save()}},String(v)));
+  let na=null;if(k===5){na=h('button',{class:'na','aria-pressed':String(!!sv.exNA),onclick:()=>{sv.exNA=!sv.exNA;na.setAttribute('aria-pressed',String(sv.exNA));if(sv.exNA){sv.items[5]=null;for(const b of btns)b.setAttribute('aria-pressed','false')}chk();save()}},'예시 답변을 열어 보지 않았어요')}
+  return h('div',{class:'q'},h('div',{class:'qt'},h('i',String(k+7)),h('span',{},rich(fill(q,x))),h('span')),h('div',{class:'lk',role:'group','aria-label':fill(q,x)},btns),h('div',{class:'ends'},h('span','전혀 그렇지 않다'),h('span','매우 그렇다')),na)});
+ submit.addEventListener('click',()=>{if(!ok())return;delete sv._draft;sv.submittedAt=iso(now());run.events.push({t:iso(now()),e:'survey',i});go(i===0?'break':'final')});
+ chk();
+ shell(`${ordinal(i)} 이야기 · 설문`,null,
+  h('p',{class:'eyebrow'},'방금'),h('h1',{},nm(x.P),josa(x.P,'을').slice(x.P.length),' 연기한 경험을 알려주세요'),
+  h('p',{class:'mute'},'정답은 없어요. 느낀 그대로 답해 주세요. 약 4분 걸려요.'),
+  h('div',{class:'card'},h('h2','역할극을 하는 동안의 부담'),h('p',{class:'sm mute'},'막대를 움직여 0부터 100 사이에서 골라 주세요. 5점 단위로 움직여요.'),tlx),
+  h('div',{class:'card'},h('h2',{},nm(x.P),josa(x.P,'을').slice(x.P.length),' 연기한 경험'),items),submit)}
+
+/* 마지막 문항 */
+function renderFinal(){if(!run.final)run.final={};const f=run.final;
+ const submit=h('button',{class:'btn',disabled:!FINAL.every(([k])=>f[k]!=null)},'제출하고 마무리');
+ const qs=FINAL.map(([k,q],n)=>{const btns=[1,2,3,4,5,6,7].map(v=>h('button',{'aria-pressed':String(f[k]===v),onclick:()=>{f[k]=v;for(const b of btns)b.setAttribute('aria-pressed',String(+b.textContent===v));submit.disabled=!FINAL.every(([kk])=>f[kk]!=null);save()}},String(v)));
+  return h('div',{class:'q'},h('div',{class:'qt'},h('i',String(14+n)),h('span',q),h('span')),h('div',{class:'lk',role:'group','aria-label':q},btns),h('div',{class:'ends'},h('span','전혀 그렇지 않다'),h('span','매우 그렇다')))});
+ submit.addEventListener('click',()=>{f.submittedAt=iso(now());run.events.push({t:iso(now()),e:'final'});go('break2')});
+ shell('마지막 질문',null,h('p',{class:'eyebrow'},'마지막으로'),h('h1','평소의 나에 대해 두 가지만 물을게요'),
+  h('p',{class:'mute'},`처음에 고른 평소 나와 가장 가까운 방식은 '${STYLE[run.usual].k}'였어요. 정답은 없으니 느낀 그대로 답해 주세요.`),
+  h('div',{class:'card'},qs),submit)}
+/* ⑦ 쉬어 가기 · 짧은 인터뷰 */
+function openOne(i,back,mode){run._only=[i];run._tab=i;run._mode=mode||'log';run._back=back;go('review')}
+function oneCard(i,back){const x=ctx(i);return h('div',{class:'card'},
+ h('div',{class:'row',style:'justify-content:space-between;align-items:flex-start'},h('div',{},h('b',`${ordinal(i)} 이야기`),' · ',x.st.title,h('div',{class:'sm mute'},nm(x.P),' 연기'))),
+ h('p',{class:'sm mute',style:'margin:10px 0 12px'},'인터뷰 중 연구자가 안내하면 방금 진행한 역할극을 다시 볼 수 있어요.'),
+ h('div',{class:'row',style:'gap:8px;flex-wrap:wrap'},h('button',{class:'btn sm ghost',style:'margin:0',onclick:()=>openOne(i,back,'log')},'대화 기록 보기'),h('button',{class:'btn sm ghost',style:'margin:0',onclick:()=>openOne(i,back,'survey')},'설문 응답 보기')))}
+function renderBreak(){shell(`${ordinal(0)} 이야기 · 마침`,null,
+ h('div',{style:'height:6vh'}),h('p',{class:'eyebrow'},'잠깐 쉬어 가기'),h('h1','첫 번째 이야기를 마쳤어요'),
+ h('div',{class:'card soft'},h('p',{},'연구자와 잠깐 이야기를 나눠요.'),h('p',{style:'margin:0'},'방금 역할극이 어땠는지 편하게 말씀해 주세요.')),
+ oneCard(0,'break'),
+ h('p',{class:'mute'},'이야기가 끝나고 준비되면 아래 버튼을 눌러 ',h('b',{style:'color:var(--ink)'},'두 번째 이야기'),'로 넘어가요. 서두르지 않아도 괜찮아요.'),
+ h('button',{class:'btn',onclick:()=>{run.events.push({t:iso(now()),e:'break_done'});go('intro',1)}},'준비됐어요 · 두 번째 이야기 시작'))}
+function renderBreak2(){shell(`${ordinal(1)} 이야기 · 마침`,null,
+ h('div',{style:'height:6vh'}),h('p',{class:'eyebrow'},'잠깐 쉬어 가기'),h('h1','두 번째 이야기를 마쳤어요'),
+ h('div',{class:'card soft'},h('p',{},'연구자와 잠깐 이야기를 나눠요.'),h('p',{style:'margin:0'},'방금 역할극이 어땠는지 편하게 말씀해 주세요.')),
+ oneCard(1,'break2'),
+ h('p',{class:'mute'},'이야기가 끝나면 아래 버튼을 눌러 ',h('b',{style:'color:var(--ink)'},'마무리'),'로 넘어가요.'),
+ h('button',{class:'btn',onclick:()=>{run.events.push({t:iso(now()),e:'break2_done'});go('debrief')}},'마무리로 넘어가기'))}
+
+/* ⑫ 마무리 */
+function renderDebrief(){if(!run.finishedAt){run.finishedAt=now();save();archive()}
+ shell('마무리',null,
+  h('div',{style:'height:4vh'}),h('p',{class:'eyebrow'},'두 이야기를'),h('h1','모두 마쳤어요'),
+  h('p',{},'두 역할극을 진행하시느라 고생 많으셨습니다.'),h('p',{class:'mute'},'이제 진행한 기록을 다시 보며, 최종 인터뷰에 참여해 주세요.'),
+  run.stories.map((s,i)=>{const x=ctx(i);return h('div',{class:'card row',style:'justify-content:space-between'},h('div',{},h('b',`${ordinal(i)} 이야기`),' · ',x.st.title,h('div',{class:'sm mute'},nm(x.P),' 연기')),h('button',{class:'btn sm ghost',style:'margin:0',onclick:()=>{run._only=null;run._back='debrief';run._tab=i;run._mode='log';go('review')}},'다시 보기'))}),
+  h('p',{class:'xs mute'},'다시 보기에서는 읽기만 할 수 있고, 내용을 고칠 수 없어요.'),
+  h('div',{class:'card',style:'margin-top:28px'},h('h2','연구자용'),h('p',{class:'sm mute'},DB&&UID&&dbState==='ok'?'기록이 저장소에 자동 저장됐어요. 백업으로 파일도 받아 두세요.':'원격 참가자라면 아래 버튼으로 기록 파일을 받아 연구자에게 보내 주세요.'),
+   h('button',{class:'btn ghost',onclick:()=>exportRun(run)},'기록 파일(JSON) 받기'),LINK?null:h('button',{class:'btn ghost',onclick:()=>{const old=run;archive();run=null;try{localStorage.removeItem(LS)}catch{}render()}},'새 참가자 시작 (연구자 화면으로)')))}
+
+async function exportRun(r){const data=JSON.stringify(r,null,2);const filename=`${r.pid||'P'}_${r.cond||''}_${(r.runId||'').split('_').slice(-2).join('_')}.json`;
+ if(DL){try{await DL.save({filename,data});return}catch(e){}}
+ const ta=h('textarea',{class:'inp',style:'height:40vh;font-size:12px;font-family:monospace',readonly:true},data);
+ modal(h('div',{},h('div',{class:'row',style:'justify-content:space-between'},h('b','기록 (JSON)'),h('button',{class:'chipb','data-close':1},'닫기')),h('p',{class:'sm mute'},'파일 저장이 안 되면 아래 내용을 복사해 연구자에게 보내 주세요.'),ta,
+  h('button',{class:'btn',onclick:async e=>{try{await navigator.clipboard.writeText(data);e.currentTarget.textContent='복사했어요'}catch{ta.select()}}},'전체 복사')),true)}
+
+/* ⑬⑭ 다시 보기 */
+function renderReview(r,isView){const idxs=(!isView&&r._only&&r._only.length)?r._only:r.stories.map((_,k)=>k);const single=idxs.length===1&&r.stories.length>1;
+ const tab=idxs.includes(r._tab)?r._tab:idxs[0],mode=r._mode||'log';const s=r.stories[tab];if(!s){app.replaceChildren(h('div',{class:'scr'},h('p','기록이 없어요.')));return}
+ const x={P:s.char||CHAR[s.style].n,O:STORY[s.sid].opp,c:CHAR[s.style],st:STORY[s.sid],s,style:s.style,job:CHAR[s.style].job};
+ const backTo=r._back||'debrief';const back=()=>{if(isView){view=null;renderRuns()}else go(backTo)};
+ const set=(k,v)=>{r[k]=v;renderReview(r,isView);window.scrollTo(0,0)};
+ const tabs=idxs.length<2?null:h('div',{class:'tabs',role:'tablist'},r.stories.map((t,k)=>h('button',{role:'tab','aria-selected':String(k===tab),onclick:()=>set('_tab',k)},`${ordinal(k)} · ${t.char||CHAR[t.style].n}`)));
+ const modes=h('div',{class:'tabs',role:'tablist'},[['log','대화 기록'],['survey','사후 설문']].map(([k,l])=>h('button',{role:'tab','aria-selected':String(k===mode),onclick:()=>set('_mode',k)},l)));
+ let body;
+ if(mode==='log'){const T=s.turns||[];const cnt=k=>T.filter(t=>t.example&&t.example.usage===k).length;
+  const opened=T.filter(t=>t.example&&t.example.openedAt&&t.example.openedAt.length).length;
+  body=[h('div',{class:'stats'},[['예시 연 턴',opened],['그대로 보냄',cnt('as_is')],['고쳐 씀',cnt('edited')],['봤지만 직접',cnt('viewed_own')]].map(([l,v])=>h('div',{},h('b',String(v)),h('span',l)))),
+   h('div',{class:'night',style:'background:var(--bg);border-radius:16px'},h('div',{class:'lin'},s.msgs.map(m=>{const el=msgEl(m,x);if(m.role!=='me')return el;const t=T.find(t=>t.turn===m.turn);if(!t)return el;
+    const ex=t.example||{};const frag=[el,h('span',{class:'use'},`${x.P} · 턴 ${t.turn} · ${USAGE[ex.usage]||'예시 안 봄'}`)];
+    if(ex.candidates)frag.push(h('div',{class:'cands'},h('div',{class:'xs'},'그때 본 예시 2개'),(ex.shownOrder||['speech','action']).map(k=>h('div',{class:ex.picked===k?'pick':''},isView&&ex.tactics&&ex.tactics[k]?`[${ex.tactics[k]}] `:'',ex.candidates[k],ex.picked===k?'  ← 고른 예시':''))));
+    if(ex.usage==='edited'&&ex.original)frag.push(h('div',{class:'cands'},'원래 예시: ',h('s',ex.original)));
+    return frag})))];
+  if(isView||OWNER)body.push(h('p',{class:'xs mute',style:'margin-top:12px'},`종료: ${END[s.endReason]||'—'} · ${s.durationSec!=null?Math.round(s.durationSec/60*10)/10+'분':'—'} · 시트 열람 ${s.sheetOpens.length}회${s.flags&&s.flags.length?' · 중단 표시 '+s.flags.length+'회':''}`))}
+ else{const ss=idxs.map(k=>r.stories[k]);const col=j=>`var(--c${idxs[j]+1})`;
+  const th=(t,k)=>h('th',{class:'n'},h('span',{class:'sw',style:`background:${col(k)}`}),`${ordinal(idxs[k])} · ${t.char}`);
+  const legend=h('div',{class:'legend'},ss.map((t,k)=>h('span',{},h('span',{class:'sw',style:`background:${col(k)}`}),single?`${ordinal(idxs[k])} 이야기 · ${t.char}`:`${ordinal(idxs[k])} 이야기 · ${t.char} (${STYLE[t.style].k}, ${t.kind==='same'?'같은':'다른'} 방식)`)));
+  const qx=single?{P:ss[0].char||CHAR[ss[0].style].n,O:STORY[ss[0].sid].opp,job:''}:{P:'캐릭터',O:'상대',job:''};
+  const qlab=(n,lab,text)=>[h('b',`${n}. ${lab}`),h('div',{class:'xs mute',style:'margin:2px 0 4px;line-height:1.45'},text)];
+  const bars=(vals,max)=>ss.map((t,k)=>{const v=vals(t);return h('div',{class:'tbar'},v==null?'':h('i',{style:`width:${v/max*100}%;background:${col(k)}`}))});
+  body=[legend,h('div',{class:'card'},h('h2','역할극을 하는 동안의 부담 (0–100)'),h('p',{class:'xs mute'},'수행은 점수가 높을수록 잘 못했다고 느낀 거예요.'),
+   h('table',{},h('thead',{},h('tr',{},h('th','항목'),ss.map(th))),h('tbody',{},TLXK.map((lab,q)=>h('tr',{},h('td',{},...qlab(q+1,lab,`${TLX[q][0]} (0 ${TLX[q][1]} – 100 ${TLX[q][2]})`),bars(t=>t.survey&&t.survey.tlx?t.survey.tlx[q]:null,100)),ss.map((t,k)=>h('td',{class:'n',style:`color:${col(k)};font-weight:700`},t.survey&&t.survey.tlx&&t.survey.tlx[q]!=null?t.survey.tlx[q]:'—'))))))),
+   h('div',{class:'card'},h('h2','연기한 경험 (1–7)'),h('p',{class:'xs mute'},'1 전혀 그렇지 않다 – 7 매우 그렇다'),h('table',{},h('thead',{},h('tr',{},h('th','항목'),ss.map(th))),h('tbody',{},ITEMK.map((lab,q)=>h('tr',{},h('td',{},...qlab(q+7,lab,fill(ITEMS[q],qx)),bars(t=>t.survey&&!(q===5&&t.survey.exNA)?t.survey.items[q]??null:null,7)),ss.map((t,k)=>h('td',{class:'n',style:`color:${col(k)};font-weight:700`},t.survey?(q===5&&t.survey.exNA?'안 봄':(t.survey.items[q]??'—')):'—')))))))],!single&&r.final&&r.final.submittedAt?h('div',{class:'card'},h('h2','평소 대처 방식에 대한 태도 (1–7)'),h('table',{},h('tbody',{},FINAL.map(([k,q],n)=>h('tr',{},h('td',{},h('b',`${14+n}. `),q),h('td',{class:'n',style:'font-weight:700'},r.final[k]??'—')))))):null}
+ app.replaceChildren(h('div',{class:'scr',style:'max-width:760px'},
+  h('div',{class:'top'},h('button',{class:'iconb','aria-label':'뒤로',onclick:back},ic('back')),h('div',{class:'lab'},single?`${ordinal(tab)} 이야기 다시 보기 · 읽기 전용`:'역할극 다시 보기 · 읽기 전용'),h('span')),
+  isView?h('div',{class:'card soft sm'},`${r.pid} · 조건 ${r.cond} · 평소 ${STYLE[r.usual]?.k||'—'} / 다른 ${STYLE[r.diff]?.k||'—'} (${r.axisDiff||'—'})`,h('div',{class:'row',style:'margin-top:8px'},h('button',{class:'chipb',onclick:()=>exportRun(r)},'JSON 받기'))):null,
+  tabs,modes,body,h('button',{class:'btn ghost',onclick:back},isView?'목록으로':backTo==='debrief'?'마무리로 돌아가기':'쉬어 가기 화면으로 돌아가기')))}
+
+/* ───────── 시작 ───────── */
+render();
+}
+</script>
+</body>
+</html>

@@ -6,3 +6,5 @@ node_modules/
 *serviceAccount*.json
 .DS_Store
 CLAUDE.md
+.vercel
+.env*
