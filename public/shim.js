@@ -125,13 +125,18 @@
 
   var sample = {
     // SAMPLE.json(prompt, {modelTier, cache}) → 파싱된 JSON 값. 실패하면 throw.
+    // prompt: 문자열(원본 방식) 또는 {messages:[{role,content}]}(채팅 형식, 배포판의 상대 응답)
     json: async function (prompt, opts) {
       opts = opts || {};
-      var r = await post('/api/sample', {
-        prompt: String(prompt),
-        modelTier: opts.modelTier || 'quick',
-        schema: pickSchema(String(prompt))
-      });
+      var body = { modelTier: opts.modelTier || 'quick' };
+      if (prompt && typeof prompt === 'object' && Array.isArray(prompt.messages)) {
+        body.messages = prompt.messages;
+        body.schema = pickSchema(String((prompt.messages[0] || {}).content || '')); // system에 '## 출력'이 있음
+      } else {
+        body.prompt = String(prompt);
+        body.schema = pickSchema(body.prompt);
+      }
+      var r = await post('/api/sample', body);
       return extractJSON(r && r.text);
     }
   };

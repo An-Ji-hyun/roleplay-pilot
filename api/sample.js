@@ -37,18 +37,29 @@ export default async function handler(req, res) {
 
   const body = readBody(req);
   if (!body) return fail(res, 400, 'bad_request', 'JSON 본문이 아닙니다.');
-  const prompt = body && body.prompt;
-  if (typeof prompt !== 'string' || !prompt.trim()) {
-    return fail(res, 400, 'bad_request', 'prompt가 필요합니다.');
+  // 원본 방식: prompt 문자열 하나 → user 메시지. 채팅 방식: messages 배열(system/user/assistant).
+  let messages;
+  if (Array.isArray(body.messages)) {
+    const ok = body.messages.length > 0 && body.messages.length <= 40 && body.messages.every((m) =>
+      m && ['system', 'user', 'assistant'].includes(m.role) && typeof m.content === 'string' && m.content.trim());
+    if (!ok) return fail(res, 400, 'bad_request', 'messages 형식이 올바르지 않습니다.');
+    messages = body.messages.map((m) => ({ role: m.role, content: m.content }));
+  } else {
+    const prompt = body.prompt;
+    if (typeof prompt !== 'string' || !prompt.trim()) {
+      return fail(res, 400, 'bad_request', 'prompt 또는 messages가 필요합니다.');
+    }
+    messages = [{ role: 'user', content: prompt }];
   }
-  if (prompt.length > MAX_PROMPT_CHARS) {
+  const totalChars = messages.reduce((a, m) => a + m.content.length, 0);
+  if (totalChars > MAX_PROMPT_CHARS) {
     return fail(res, 413, 'prompt_too_long', `prompt는 ${MAX_PROMPT_CHARS}자 이하여야 합니다.`);
   }
   const schemaName = body.schema && Object.hasOwn(SCHEMAS, body.schema) ? body.schema : null;
 
   const payload = {
     model: OPENAI_MODEL,
-    messages: [{ role: 'user', content: prompt }],
+    messages,
     response_format: schemaName
       ? { type: 'json_schema', json_schema: { name: schemaName, strict: true, schema: SCHEMAS[schemaName] } }
       : { type: 'json_object' },
