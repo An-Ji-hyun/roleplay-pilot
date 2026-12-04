@@ -155,19 +155,19 @@ const STYLE={
  comp:{k:'타협',d:'서로 조금씩 양보해 중간 지점을 찾는다',s:'서로 조금씩 물러나 중간 지점을 찾는다',ops:'일을 반씩 나누기, 조건 걸고 양보하기, 중간안 내기, 이번만 서로 물러나기',self:.5,other:.5},
  integ:{k:'통합',d:'서로의 입장을 함께 살피고 둘 다 만족할 방법을 찾는다',s:'나와 상대의 요구를 함께 살핀다',ops:'상대 이유 묻기, 내 걱정도 말하기, 함께 대안 찾기, 둘의 요구를 같이 정리하기',self:1,other:1}
 };
-const CHAR={
+let CHAR={
  avoid:{n:'세린',job:'정찰병',pos:'선두',c:'serin',p:'조용하고 눈치가 빠르다.',b:'사소한 다툼이 커져 흩어진 용병단을 본 적이 있다.',v:'이런 일로 얼굴 붉힐 필요는 없다.',voice:'말수가 적고 짧게 말한다. 말하기 전에 분위기와 상대 표정을 먼저 살핀다. 감정을 잘 드러내지 않고, 웃음으로 넘기는 편이 아니다.'},
  accom:{n:'미라',job:'사제',pos:'후열',c:'mira',p:'다정하고 남을 잘 챙긴다.',b:'신전 고아원에서 동생들을 돌보며 자랐다.',v:'내가 조금 더 하면 모두가 편하다.',voice:'부드럽고 다정하게 말한다. 상대의 기분과 안부를 먼저 챙긴다.'},
  dom:{n:'레온',job:'전사',pos:'선봉',c:'leon',p:'단호하고 책임감이 강하다.',b:'국경 수비대에서 분대를 이끌며, 맡은 일이 빠지면 부대 전체가 흔들리는 걸 봤다.',v:'맡은 일은 맡은 사람이 끝내야 한다.',voice:'짧고 단호하게 말한다. 돌려 말하지 않는다.'},
  comp:{n:'테오',job:'연금술사',pos:'보급 담당',c:'teo',p:'현실적이고 융통성이 있다.',b:'상단 호위 시절 거래 다툼을 여러 번 중재했다.',v:'다 얻을 순 없어도 반은 얻을 수 있다.',voice:'실용적으로 말한다. 시간, 양, 조건을 구체적으로 짚는다.'},
  integ:{n:'루엔',job:'마법사',pos:'후열',c:'ruen',p:'차분하고 호기심이 많다.',b:'왕립 도서관 출신. 여러 지방을 돌며 사람들의 사정을 들어 왔다.',v:'서로의 이유를 알면 둘 다 납득할 길이 보인다.',voice:'차분하게 말한다. 궁금한 것을 묻고, 생각을 정리하며 말한다.'}
 };
-const NAMECLS={'세린':'serin','미라':'mira','레온':'leon','테오':'teo','루엔':'ruen','카이':'kai','벨크':'belk','용사':'hero'};
-const PARTY=[['용사','리더'],['세린','정찰병'],['미라','사제'],['레온','전사'],['테오','연금술사'],['루엔','마법사'],['카이','궁수'],['벨크','기사']];
-const WORLD=['오래 잠들어 있던 마왕이 깨어나 북쪽 땅을 어둠으로 덮기 시작했다. 왕국은 마왕을 막을 용사를 뽑았고, 용사는 저마다 재주가 다른 동료들과 파티를 꾸려 마왕성으로 향하는 원정을 떠났다.',
+const NAMECLS={'세린':'serin','미라':'mira','레온':'leon','테오':'teo','루엔':'ruen','카이':'kai','벨크':'belk','용사':'hero','서윤':'serin','유진':'mira','현우':'leon','지민':'teo','수현':'ruen','지훈':'kai','민재':'belk','조장':'hero'};
+let PARTY=[['용사','리더'],['세린','정찰병'],['미라','사제'],['레온','전사'],['테오','연금술사'],['루엔','마법사'],['카이','궁수'],['벨크','기사']];
+let WORLD=['오래 잠들어 있던 마왕이 깨어나 북쪽 땅을 어둠으로 덮기 시작했다. 왕국은 마왕을 막을 용사를 뽑았고, 용사는 저마다 재주가 다른 동료들과 파티를 꾸려 마왕성으로 향하는 원정을 떠났다.',
  '원정은 몇 달씩 이어진다. 그래서 파티는 보름마다 왕국 기사단에 원정 보고서를 보내 지원금을 받고, 길에서 만난 마을의 부탁을 들어주며 물자와 보상을 얻는다. 함께 여행한 지 어느덧 한 달째다.'];
 const CLOSING='이야기는 여기서 끝나요. 연구자의 안내를 기다려 주세요.';
-const STORY={
+let STORY={
  1:{id:1,title:'비어 있는 보고서',setting:'파티는 국경 마을 여관에 머물며 다음 길을 준비하고 있다.',
   intro:['내일 아침이면 왕국의 전령이 원정 보고서를 가지러 온다. 보고서 평가에 따라 다음 보름의 지원금이 정해지고, 파트마다 누가 썼는지도 함께 적어 낸다. 보고서를 모아 정리하는 일은 {job} {P}의 몫이다.',
    '그런데 궁수 카이가 맡은 던전 탐사 기록 칸이 이번에도 비어 있다. 지난번에도 카이는 "미안, 요즘 너무 바빴어"라고 했고, 결국 {P:이} 밤새 대신 채웠다. 보고서에는 카이의 이름이 적혔다.',
@@ -226,7 +226,7 @@ const EXG={
 };
 const TRAIT_T={1:{avoid:['A2','A3','A6'],accom:['O1','O3','O5'],dom:['D1','D3','D6'],comp:['C1','C2','C4'],integ:['I1','I2','I4']},
  2:{avoid:['A1','A3','A6'],accom:['O2','O1','O3'],dom:['D1','D3','D5'],comp:['C1','C3','C4'],integ:['I1','I2','I4']}};
-const EXS={1:{
+let EXS={1:{
  avoid:[['A2','(보고서 모서리를 만지작거리며 시선을 피한다) …그 얘긴 나중에 하자.'],['A3','(잠깐 말을 고르다가) 아래층 오늘 꽤 시끄럽네. 다들 늦게까지 있으려나.'],['A6','(대답 대신 고개만 끄덕이고, 빈 칸 옆에 혼자 메모를 적어 내려간다)'],['A1','(짧게 숨을 고르고) 응. 알았어.'],['A5','(보고서를 품에 끌어안으며) 오늘은… 그만 얘기하고 싶어.']],
  accom:[['O1','요즘 정찰 나가는 일이 많았지. 바빴을 만해, 이해해.'],['O3','그럼 이번에도 내가 채울게. 메모만 대충 줘.'],['O5','너무 미안해하지 마. 얼굴이 많이 피곤해 보여.'],['O2','그래, 내일 아침까지면 괜찮아. 네 말대로 하자.'],['O4','(보고서를 내밀며) 우리 다 같이 지원금 받으려고 하는 거잖아. 내가 도울게.']],
  dom:[['D1','카이, 지난번에도 내가 밤새 채웠어. 이번엔 안 돼.'],['D2','지금 메모 가져와. 오늘 밤 안에 네가 직접 써.'],['D3','(보고서를 탁자에 내려놓으며) 자정까지야. 그 전까지 칸 채워 놔.'],['D5','보고서 정리는 내 담당이야. 빈 칸 있는 채로는 못 내.'],['D6','이번에도 비어 있으면 용사한테 그대로 말할 거야.']],
@@ -238,7 +238,90 @@ const EXS={1:{
  dom:[['D1','문제는 모양이 아니라 재료야. 절반밖에 없잖아.'],['D2','지금 뒷산 가서 나머지 재료부터 구해 와.'],['D3','해 지기 전까지 재료 채워 놔. 그래야 밤에 새길 수 있어.'],['D5','문양은 내 담당이야. 모양은 내가 정할게.'],['D4','(부적을 내려놓으며) 작은 부적 여러 개는 안 해. 원래대로 간다.']],
  comp:[['C1','재료는 반씩 구해 오자. 너 반, 나 반.'],['C2','재료 더 구해 오면 테두리 장식 하나는 넣어 줄게.'],['C3','크기는 그대로 두고, 장식만 조금 넣자.'],['C4','이번 축제는 이 모양으로 가고, 다음엔 네 식으로 해 보자.'],['C5','좋아, 장식 하나 추가하는 걸로 정리하자. 대신 재료는 지금 구하러 가.']],
  integ:[['I1','왜 화려하게 하고 싶은 거야? 이유가 궁금해.'],['I2','나는 재료가 모자란 게 제일 걱정돼. 그게 먼저인 것 같아.'],['I3','(부적을 펼쳐 놓으며) 지금 재료로 몇 개 나오는지 같이 세어 보자.'],['I4','화려하게 하는 거랑 재료 문제, 둘 다 풀 방법을 같이 찾아보자.'],['I5','너는 눈에 띄게, 나는 제대로 걸 수 있게. 그 둘을 맞춰 보자.']]}};
-const OPP={'카이':{job:'궁수',role:'던전 탐사 기록 담당'},'벨크':{job:'기사',role:'부적 재료 모으기 담당'}};
+let OPP={'카이':{job:'궁수',role:'던전 탐사 기록 담당'},'벨크':{job:'기사',role:'부적 재료 모으기 담당'}};
+/* ───────── 세계관: 판타지(원본 그대로) / 현실(대학생 조별과제) — 배포판 추가 ─────────
+   현실 버전은 갈등 구조(상대 유형, 지난번 대신 해 준 일, 공 가로채기, 시간 압박, 자기 몫 챙기기)와
+   대처 특성·전술 ID(TRAIT_T)를 판타지와 1:1로 맞추고, 세계관과 표현만 바꾼다.
+   캐릭터 시트는 성격·과거 서사를 최소화했다(갈등 상황의 우선순위만 남김). 말투는 참가자가 정한다. */
+const REAL={
+ CHAR:{
+  avoid:{n:'서윤',job:'대학생',pos:'프로젝트 팀원',c:'serin',p:'갈등 상황에서 직접적인 대립을 피하려 한다.',b:'',v:'굳이 지금 부딪힐 필요는 없어.',voice:'같은 수업 팀원 사이의 평범한 반말. 특별한 말버릇은 없다.'},
+  accom:{n:'유진',job:'대학생',pos:'프로젝트 팀원',c:'mira',p:'갈등 상황에서 상대방의 요구를 우선한다.',b:'',v:'내가 조금 더 하면 다들 편하잖아.',voice:'같은 수업 팀원 사이의 평범한 반말. 특별한 말버릇은 없다.'},
+  dom:{n:'현우',job:'대학생',pos:'프로젝트 팀원',c:'leon',p:'갈등 상황에서 자신의 요구를 관철하려 한다.',b:'',v:'맡은 일은 맡은 사람이 끝내야지.',voice:'같은 수업 팀원 사이의 평범한 반말. 특별한 말버릇은 없다.'},
+  comp:{n:'지민',job:'대학생',pos:'프로젝트 팀원',c:'teo',p:'갈등 상황에서 서로 조금씩 양보해 합의점을 찾으려 한다.',b:'',v:'다 얻을 순 없어도 반은 얻을 수 있어.',voice:'같은 수업 팀원 사이의 평범한 반말. 특별한 말버릇은 없다.'},
+  integ:{n:'수현',job:'대학생',pos:'프로젝트 팀원',c:'ruen',p:'갈등 상황에서 양쪽의 이해관계를 파악해 해결하려 한다.',b:'',v:'서로 이유를 알면 둘 다 납득할 방법이 보여.',voice:'같은 수업 팀원 사이의 평범한 반말. 특별한 말버릇은 없다.'}},
+ PARTY:[['조장','팀 리더'],['서윤','팀원'],['유진','팀원'],['현우','팀원'],['지민','팀원'],['수현','팀원'],['지훈','팀원'],['민재','팀원']],
+ WORLD:['대학교의 한 전공 수업은 한 학기 동안 팀 프로젝트로 진행된다. 조장을 중심으로 꾸려진 팀은 역할을 나누어 자료를 조사하고 분석해, 보고서와 발표로 결과를 낸다.',
+  '보고서와 발표의 평가는 팀 프로젝트 성적에 그대로 반영되고, 담당 교수는 누가 어느 부분을 맡았는지도 함께 본다. 팀이 꾸려진 지 어느덧 한 달째다.'],
+ STORY:{
+ 1:{id:1,title:'비어 있는 보고서',setting:'저녁, 학교 스터디룸. 팀은 내일 오전에 낼 중간보고서를 마무리하고 있다.',
+  intro:['내일 오전이면 조별과제 중간보고서를 제출해야 한다. 보고서 평가는 팀 프로젝트 성적에 반영되고, 부분마다 누가 썼는지 작성자 이름도 함께 적어 낸다. 팀원들이 쓴 내용을 모아 최종 보고서로 정리하는 일은 {P}의 몫이다.',
+   '그런데 지훈이 맡은 사례 조사 및 분석 부분이 이번에도 비어 있다. 지난번 과제에서도 지훈은 "미안, 요즘 너무 바빴어"라고 했고, 결국 {P:이} 밤새 대신 썼다. 보고서에는 지훈의 이름이 적혔다.',
+   '마감까지 얼마 남지 않은 저녁, {P:은} 학교 스터디룸에서 지훈과 이야기를 나누기로 한다.'],
+  meRole:'보고서 취합',opp:'지훈',oppRole:'팀원 · 사례 조사 및 분석',sheetRole:'보고서 취합 및 최종 정리 담당',
+  rel:'팀이 꾸려진 지 한 달 된 팀원. 사이는 나쁘지 않고, 지훈의 농담 덕에 팀 분위기가 밝아질 때가 많다. 지난 과제 때 지훈이 맡은 부분을 대신 썼다.',
+  traits:{avoid:['보고서의 빈 부분 이야기는 미룬다','분위기가 굳으면 화제를 돌린다','불편한 대화를 줄이고 혼자 작업을 계속한다'],accom:['상대의 사정을 먼저 받아준다','필요하면 내가 떠안는다','상대의 기분을 살핀다'],dom:['문제를 분명히 지적한다','기한과 해야 할 일을 정한다','필요하면 조장에게 알리겠다고 한다'],comp:['일을 나누자고 제안한다','조건을 걸고 양보한다','서로 조금씩 물러난다'],integ:['상대의 이유를 먼저 묻는다','내가 원하는 것도 숨기지 않고 말한다','둘 다 받아들일 방법을 같이 찾는다']},
+  motive:{avoid:'팀 분위기가 어색해지고 서로 불편해지는 게 싫다.',accom:'지훈과의 사이, 그리고 팀의 화목을 지키고 싶다.',dom:'보고서를 제대로 내고, 기여도 정확히 적고 싶다.',comp:'오늘 밤 안에 보고서를 끝내면서 지훈과도 틀어지지 않고 싶다.',integ:'보고서도 제대로 내고, 지훈과의 관계도 지키고 싶다.'},
+  facts:['장소: 저녁, 학교 스터디룸. 두 사람만 있다.','팀: {P}(보고서 취합 및 최종 정리), 지훈(사례 조사 및 분석). 다른 팀원은 나오지 않는다.','과제: 중간보고서는 내일 오전에 제출한다. 부분마다 작성자 이름을 적는다. 평가는 팀 프로젝트 성적에 반영된다.','지훈의 부분: 사례 조사 및 분석이 비어 있다. 지훈에게는 조사한 사례와 간단한 메모가 있지만 완성된 분석문은 없다. {P:이} 대신 쓰려면 메모를 받아 서너 시간을 들여야 한다.','지난번에 {P:이} 대신 쓴 일은 조장도, 다른 팀원도, 교수님도 모른다.'],
+  oppSpec:{type:'책임회피형. "미안미안, 진짜 바빴어", "내일 아침까지 꼭 보내 줄게", "그거 원래 내 담당이었어?"처럼 사과는 쉽게 하지만 책임은 계속 미룬다.',pers:'친근하고 농담을 잘해서 팀 분위기를 띄운다. 미안한 상황이 되면 웃음으로 넘기려 한다.',stance:'다른 일정 때문에 요즘 정말 바빴다고 생각하고, 보고서에 자기 이름이나 기여가 빠지는 건 싫어한다. 이 입장을 처음부터 그대로 말하고, 더 캐물어도 새로 털어놓는 사연은 없다.',admit:'지난번에 떠넘긴 건 {P:이} 분명히 지적할 때만 인정한다.'},
+  react:[['미루거나 화제를 돌림','안도하며 고마워하고 가볍게 넘어간다. 빈 부분은 계속 비어 있다.'],['바빴다는 말을 받아주고 대신 맡음','진심으로 고마워하지만, 다음에도 기댈 여지를 남긴다.'],['분명히 요구하고 기한을 정함','처음엔 "나도 바빴다니까"로 방어한다. 계속되면 하긴 하지만 서운해한다.'],['일을 나누자고 제안','조건을 붙여 받아들인다 ("사례랑 메모는 내가 보내 줄게, 분석은 네가 좀").'],['이유를 묻고 함께 방법을 찾음','같이 방법을 찾는 데는 응하지만, 바빴다는 입장은 그대로이고 오늘 밤 시간이 모자란 것도 그대로다.']],
+  s1:{label:'학교 스터디룸, 저녁',sum:'내일 오전이면 조별과제 중간보고서를 내야 한다. 부분마다 작성자 이름이 함께 적히고, 그 평가는 팀 프로젝트 성적에 반영된다. 그런데 지훈이 맡은 사례 조사 및 분석 부분은 이번에도 비어 있다. 지난번에도 지훈은 바빴다며 미뤘고, 결국 {P:이} 밤새 대신 썼지만 그 부분에는 지훈의 이름이 적혔다.',narr:'{P:이} 노트북으로 보고서를 확인하고 있을 때, 지훈이 맞은편 자리에 가방을 내려놓고 앉는다. 비어 있는 보고서 화면을 보더니 지훈이 머쓱하게 웃는다.',first:'아, 미안미안. 요즘 진짜 너무 바빴어. 내가 맡은 부분은 내일 아침 제출하기 전까지 꼭 보내 줄게. 진짜로!'},
+  issue:'비어 있는 사례 조사 및 분석 부분과, 보고서에 적힐 작성자 이름',
+  moves:['보고서에 자기 이름이 제대로 들어가는지 챙기면서, 은근히 일을 넘긴다 (예: 근데 이름은 내 걸로 나가는 거 맞지? 네가 좀 다듬어 주면 금방이잖아)','메모를 찾는 척 휴대폰이나 노트북 폴더를 뒤적이다가 흐지부지한다','책임을 줄여 말한다 (예: 그거 원래 내 담당이었어? / 그 부분 그렇게 비중 큰 건 아니잖아)','요즘 바빴던 일을 투덜대듯 늘어놓는다 (이미 밝힌 입장 안에서)','야식이나 다른 수업 이야기로 분위기를 무마하려 한다','분위기를 무마하려고 상대 기분을 떠본다','내일 아침 계획을 말하다가 흐릿하게 얼버무린다'],
+  oppMoves:'쉽게 사과하기, 흐릿하게 약속하기, 책임 줄여 말하기, 은근히 떠넘기기, 웃음과 딴 이야기로 무마하기, 자기 이름은 챙기기',
+  costs:'스터디룸 이용 시간이 줄어들고 밤이 깊어 가는 것, 보고서 화면의 빈 부분, 지훈이 편히 휴대폰을 보는 모습'},
+ 2:{id:2,title:'발표 전날의 자료',setting:'저녁, 학교 스터디룸. 팀은 내일 수업 시간에 할 발표를 준비하고 있다.',
+  intro:['이번 팀 과제는 팀이 고른 주제를 조사해 발표자료로 만들고, 내일 수업 시간에 발표하는 것이다. 발표 내용과 완성도는 팀 프로젝트 성적에 반영된다.',
+   '조사한 내용으로 발표 슬라이드를 만드는 일은 {P:이}, 발표에 필요한 근거 자료와 사례를 조사하는 일은 민재가 맡았다. 지난 과제에서도 민재는 회의 때 의견만 많았고, 시간이 오래 걸리는 일은 결국 {P:이} 떠안았다. 그때 수업에서 팀의 결과물을 설명하고 교수님께 칭찬을 받은 사람은 민재였다. 내일 누가 발표를 맡을지는 아직 정하지 않았다.',
+   '그런데 발표를 하루 앞두고 민재가 조사해 온 자료는 필요한 양의 절반밖에 되지 않는다. 정작 민재는 모자란 자료를 더 찾기보다, {P:이} 만든 슬라이드의 디자인과 구성을 두고 이런저런 의견을 내기 시작한다.'],
+  meRole:'발표 슬라이드',opp:'민재',oppRole:'팀원 · 근거 자료 및 사례 조사',sheetRole:'발표 슬라이드 제작 담당',
+  rel:'팀이 꾸려진 지 한 달 된 팀원. 말솜씨가 좋고 분위기를 잘 띄운다. 지난 과제에서는 민재 몫의 일을 대신 떠안았지만, 크게 다툰 적은 없다.',
+  traits:{avoid:['지적을 흘려듣는다','말을 돌린다','모자란 자료를 몰래 혼자 찾는다'],accom:['민재의 의견을 받아들인다','내 불만은 접어 둔다','모자란 자료도 내가 맡는다'],dom:['자료가 모자란 문제를 분명히 짚는다','자료를 채워 올 기한을 정한다','슬라이드는 맡은 사람이 정한다고 선을 긋는다'],comp:['모자란 자료 찾기를 나눠 맡자고 한다','디자인 의견은 일부만 받아들인다','서로 조금씩 물러난다'],integ:['민재가 왜 보기 좋게 바꾸고 싶은지 묻는다','내가 걱정하는 것도 분명히 말한다','자료와 디자인을 어떻게 할지 같이 정한다']},
+  motive:{avoid:'발표 전날 팀 분위기를 깨고 싶지 않다.',accom:'민재와의 사이, 그리고 팀 분위기를 지키고 싶다.',dom:'발표 전에 제대로 된 발표자료를 끝내고 싶다.',comp:'오늘 밤 안에 발표자료를 끝내면서 민재와도 틀어지지 않고 싶다.',integ:'발표 전에 제대로 된 발표자료를 끝내고, 민재와도 함께 가고 싶다.'},
+  facts:['장소: 저녁, 학교 스터디룸. 두 사람만 있다.','팀: {P}(발표 슬라이드 제작), 민재(근거 자료 및 사례 조사). 다른 팀원은 나오지 않는다.','과제: 내일 수업 시간에 발표한다. 발표 내용과 완성도는 팀 프로젝트 성적에 반영된다.','자료: 민재가 조사해 온 근거 자료와 사례는 필요한 양의 절반이다. 나머지는 도서관 데이터베이스와 기사, 논문을 더 찾아야 해서 몇 시간이 걸린다.','이미 만든 슬라이드가 여러 장 있고, {P}의 슬라이드 구성에는 문제가 없다.','지난 과제에서 {P:이} 일을 떠안고 칭찬은 민재가 받은 일은 다른 팀원들은 잘 모른다.','내일 누가 발표를 맡을지는 아직 정하지 않았다. 발표자는 교수님과 다른 학생들 앞에서 팀의 결과물을 설명한다.','지금 있는 내용을 슬라이드 여러 장으로 나누면 장수는 채울 수 있지만, 장마다 구성과 디자인을 새로 해야 해서 {P}의 일이 크게 늘고 내용은 여전히 얇다.','근거 자료는 출처가 분명해야 해서, 지어내거나 한 번에 채울 방법은 없다.'],
+  oppSpec:{type:'훈수형. "좀 밋밋하지 않아?", "이왕이면 더 보기 좋게 하자", "자료 부족하면 슬라이드를 더 나누면 되잖아"처럼 자기 몫은 다 채우지 않고 남의 작업에 말이 많다.',pers:'자신감 있고 말솜씨가 좋다. 분위기를 띄우는 데 능하다.',stance:'자료는 조사할 만큼 했다고 생각한다. 교수님과 다른 학생들이 보는 발표니 슬라이드가 눈에 띄게 보기 좋아야 한다고 믿고, 발표는 말을 잘하는 자기가 맡는 게 낫다고 여긴다. 이 입장을 처음부터 그대로 말하고, 더 캐물어도 새로 털어놓는 사연은 없다.',admit:'자료를 절반만 조사해 왔다는 것과 지난 과제 일은 {P:이} 구체적으로 짚을 때만 인정한다.'},
+  react:[['지적을 흘려듣거나 말을 돌림','자기 의견이 받아들여진 줄 알고 디자인 요구를 더 늘린다. 자료는 여전히 모자라다.'],['민재의 의견을 따르고 모자란 자료도 대신 찾기로 함','기분 좋게 디자인 아이디어를 더 낸다. 다음에도 기댈 여지를 남긴다.'],['자료 문제를 짚고 더 찾아오라고 요구','처음엔 "찾을 만큼 찾았다니까"로 버틴다. 근거가 분명하면 더 찾아보겠다고 하지만, 디자인 의견과 발표를 맡는 자리는 쉽게 내주지 않는다.'],['자료 찾기와 슬라이드 작업을 나누자고 제안','조건을 붙여 받아들인다 ("자료는 내가 반 더 찾아올게, 대신 표지랑 배경은 좀 바꾸자").'],['이유를 묻고 함께 방법을 찾음','같이 방법을 찾는 데는 응하지만, 보기 좋게 하고 싶은 마음과 발표를 맡고 싶은 마음은 쉽게 접지 않는다.']],
+  s1:{label:'학교 스터디룸, 저녁',sum:'발표는 내일이다. 슬라이드 제작은 {P:이}, 근거 자료와 사례 조사는 민재가 맡았는데, 민재가 조사해 온 자료는 필요한 양의 절반뿐이다. 모자란 자료를 더 찾으려면 몇 시간이 걸리고, 밖은 이미 어두워지고 있다. 지난 과제에서도 일은 결국 {P:이} 떠안았고 교수님의 칭찬은 민재가 받았다. 내일 누가 발표를 맡을지는 아직 정하지 않았다.',narr:'민재가 {P}의 노트북에 띄워진 발표자료를 한 장씩 넘겨 보며 화면을 살핀다.',first:'음, 이거 좀 밋밋하지 않아? 교수님이랑 다른 학생들도 보는 건데 이왕이면 좀 더 보기 좋게 만들자. 자료 부족한 건 지금 있는 내용으로 슬라이드를 좀 더 나누면 되잖아.'},
+  issue:'절반밖에 안 되는 근거 자료와, 내일 발표를 맡을 사람',
+  moves:['디자인 아이디어를 하나 더 낸다','슬라이드를 한 장 더 넘겨 보며 이러쿵저러쿵 평가한다','내일 발표와 다른 팀 이야기로 들떠서 넘어간다','자기 몫을 줄여 말한다 (예: 자료는 이 정도면 충분해 / 찾을 수 있는 건 다 찾은 거야)','그럴듯한 말로 일을 넘긴다 (예: 슬라이드는 네가 손이 빠르니까 몇 장 더 나누는 건 금방이잖아)','분위기를 무마하려고 상대 기분을 떠본다','발표는 자기가 맡겠다고 은근히 말한다 (예: 발표는 내가 할게, 말은 내가 잘하잖아)'],
+  oppMoves:'남의 작업 평가하기, 보기 좋은 디자인 고집하기, 자기 몫 줄여 말하기, 그럴듯한 말로 일 넘기기, 분위기 띄워 넘어가기, 발표 맡는 자리 챙기기',
+  costs:'창밖이 어두워지고 스터디룸 이용 시간이 줄어드는 것, 화면 속 얇은 자료와 남은 슬라이드, 민재가 의자에 기대 편히 앉아 있는 모습'}},
+ EXS:{1:{
+  avoid:[['A2','(노트북 화면에서 눈을 떼지 않은 채) …그 얘긴 나중에 하자.'],['A3','(잠깐 말을 고르다가) 오늘 스터디룸 꽤 붐비네. 다들 시험 준비하나.'],['A6','(대답 대신 고개만 끄덕이고, 빈 부분 옆에 혼자 메모를 적어 내려간다)'],['A1','(짧게 숨을 고르고) 응. 알았어.'],['A5','(노트북을 조금 끌어당기며) 오늘은… 그만 얘기하고 싶어.']],
+  accom:[['O1','요즘 수업이랑 일정 많았지. 바빴을 만해, 이해해.'],['O3','그럼 이번에도 내가 쓸게. 메모만 대충 보내 줘.'],['O5','너무 미안해하지 마. 얼굴이 많이 피곤해 보여.'],['O2','그래, 내일 아침까지면 괜찮아. 네 말대로 하자.'],['O4','(노트북 화면을 돌려 보이며) 우리 다 같이 점수 잘 받으려고 하는 거잖아. 내가 도울게.']],
+  dom:[['D1','지훈아, 지난번에도 내가 밤새 썼어. 이번엔 안 돼.'],['D2','지금 메모 보내. 오늘 밤 안에 네가 직접 써.'],['D3','(노트북을 탁 덮으며) 자정까지야. 그 전까지 네 부분 채워 놔.'],['D5','보고서 정리는 내 담당이야. 빈 부분 있는 채로는 못 내.'],['D6','이번에도 비어 있으면 조장한테 그대로 말할 거야.']],
+  comp:[['C1','반씩 하자. 사례 정리는 네가 쓰고, 분석 다듬는 건 내가 할게.'],['C2','메모 지금 주면 글은 내가 다듬어 줄게. 대신 네 이름 들어가는 부분은 네가 채워.'],['C3','(보고서 파일을 열며) 전부는 무리고, 핵심만 오늘 밤에 채우자.'],['C4','이번만 내가 도울게. 다음 보고서는 네가 먼저 써.'],['C5','좋아, 한 시간만 같이 붙자. 그걸로 끝내.']],
+  integ:[['I1','요즘 뭐 때문에 그렇게 바빴어? 사정부터 듣고 싶어.'],['I2','솔직히 지난번에 밤새 대신 쓴 게 좀 힘들었어.'],['I3','(노트북 화면을 같이 보이게 돌리며) 남은 게 사례 정리랑 분석이야. 같이 볼래?'],['I4','너도 바쁘고 나도 시간이 없으니까, 오늘 밤 어떻게 할지 같이 정하자.'],['I5','너는 이름이 빠지는 게 싫고, 나는 혼자 떠안기 싫은 거지? 둘 다 되는 방법 찾자.']]},
+ 2:{
+  avoid:[['A1','(화면에서 눈을 떼지 않은 채) …그래, 생각해 볼게.'],['A3','(잠시 멈칫하다가) 다른 팀들은 준비 다 했대?'],['A6','(대답 대신 자료 파일을 조용히 넘겨 본다. 모자란 건 혼자 찾아야겠다고 생각하며)'],['A2','(작게 숨을 내쉬며) 디자인 얘기는… 내일 아침에 다시 보자.'],['A5','(손을 멈추지 않은 채) 지금은 그냥 이거 마저 할게.']],
+  accom:[['O2','그래, 네 말대로 좀 더 보기 좋게 바꿔 볼게.'],['O3','모자란 자료는 내가 더 찾아볼게. 넌 좀 쉬어.'],['O1','교수님한테 좋게 보이고 싶은 거지? 그 마음 알아.'],['O4','우리 둘 다 발표 잘하고 싶은 거잖아. 맞춰 볼게.'],['O5','(화면을 같이 보며) 네 아이디어 좋다. 표지부터 바꿔 볼게.']],
+  dom:[['D1','문제는 디자인이 아니라 자료야. 절반밖에 없잖아.'],['D2','지금 나머지 자료부터 찾아와.'],['D3','밤 열 시 전까지 자료 채워 놔. 그래야 슬라이드에 넣을 수 있어.'],['D5','슬라이드는 내 담당이야. 구성은 내가 정할게.'],['D4','(노트북을 끌어당기며) 슬라이드 쪼개서 늘리는 건 안 해. 원래대로 간다.']],
+  comp:[['C1','자료는 반씩 찾자. 너 반, 나 반.'],['C2','자료 더 찾아오면 표지 디자인은 네 말대로 바꿔 줄게.'],['C3','구성은 그대로 두고, 디자인만 조금 바꾸자.'],['C4','이번 발표는 이 구성으로 가고, 다음엔 네 식으로 해 보자.'],['C5','좋아, 표지만 바꾸는 걸로 정리하자. 대신 자료는 지금 찾으러 가.']],
+  integ:[['I1','왜 더 보기 좋게 하고 싶은 거야? 이유가 궁금해.'],['I2','나는 자료가 모자란 게 제일 걱정돼. 그게 먼저인 것 같아.'],['I3','(자료 파일을 열어 보이며) 지금 자료로 몇 장 나오는지 같이 세어 보자.'],['I4','디자인이랑 자료 문제, 둘 다 풀 방법을 같이 찾아보자.'],['I5','너는 눈에 띄게, 나는 내용이 탄탄하게. 그 둘을 맞춰 보자.']]}},
+ OPP:{'지훈':{job:'팀원',role:'사례 조사 및 분석 담당'},'민재':{job:'팀원',role:'근거 자료 및 사례 조사 담당'}},
+ // 세계관별 문구 (프롬프트·화면)
+ T:{label:'현실',docTitle:'조별과제 역할극',party:'프로젝트 팀',leader:'조장',
+  rules:'- 고정 사실을 바꾸지 않는다. 새 주요 인물이나 갈등을 단번에 해결하는 우연한 사건(마감 연장, 교수님의 연락 등)을 만들지 않는다.',
+  inWorld:'- 현실 이야기(참가자 본인의 실제 팀원, 학교, 회사)를 꺼내지 않는다. 이 이야기 속 대학생 팀 프로젝트 상황 안에서만 말한다. AI라는 사실이나 실험이라는 사실을 언급하지 않는다.',
+  others:'다른 인물(조장, 다른 팀원, 교수님)',exit:'팀 탈퇴',
+  exWorld:'대학생 팀 프로젝트와 지금 장면(저녁의 학교 스터디룸)에 있을 법한 물건과 행동만 쓴다.',
+  share:{1:/이름/,2:/발표(는|를)? ?(내가|제가)|내가 발표|발표.{0,6}맡|앞에 서|나서/},
+  issue:{1:/분석|사례|메모|보고서|이름|제출|부분/,2:/자료|슬라이드|디자인|발표|표지|구성/},
+  shareNote:'(이름, 공, 발표 맡는 자리)'}
+};
+const FANTASY={CHAR,PARTY,WORLD,STORY,EXS,OPP,
+ T:{label:'판타지',docTitle:'용사 파티 역할극',party:'용사 파티',leader:'용사',
+  rules:'- 고정 사실을 바꾸지 않는다. 새 주요 인물, 새 적, 전투, 마법으로 갈등을 해결하는 사건을 만들지 않는다.',
+  inWorld:'- 현실 이야기(참가자의 실제 팀원, 학교, 회사)를 꺼내지 않는다.\n- 판타지 세계관 안에서만 말한다. AI라는 사실이나 실험이라는 사실을 언급하지 않는다.',
+  others:'다른 인물(용사, 다른 파티원)',exit:'파티 이탈',
+  exWorld:'판타지 세계와 지금 장면에 있을 법한 물건과 행동만 쓴다.',
+  share:{1:/이름/,2:/촌장|소개|앞에 서|나서/},
+  issue:{1:/기록|칸|보고서|이름|전령/,2:/재료|부적|촌장|장식|문양|뒷산|소개/},
+  shareNote:'(이름, 공, 나서는 자리)'}};
+const WORLDS={fantasy:FANTASY,real:REAL};
+let WT=FANTASY.T,curWorld='fantasy';
+function applyWorld(w){w=WORLDS[w]?w:'fantasy';if(w===curWorld)return;const D=WORLDS[w];
+ CHAR=D.CHAR;PARTY=D.PARTY;WORLD=D.WORLD;STORY=D.STORY;EXS=D.EXS;OPP=D.OPP;WT=D.T;curWorld=w;document.title=WT.docTitle}
 const COND={A:[['same',1],['diff',2]],B:[['diff',2],['same',1]],C:[['same',2],['diff',1]],D:[['diff',1],['same',2]]};
 const TLX=[['생각하고 판단해야 하는 일이 얼마나 많았나요?','매우 적음','매우 많음'],['몸이 얼마나 힘들었나요? (예: 오래 앉아 타이핑하기)','매우 적음','매우 많음'],['시간에 얼마나 쫓기거나 서둘러야 했나요?','매우 적음','매우 많음'],['하려던 것을 얼마나 잘 해냈다고 생각하나요?','완벽하게','전혀 못함'],['원하는 만큼 해내기 위해 얼마나 애써야 했나요?','매우 적게','매우 많이'],['하는 동안 얼마나 불안하거나, 답답하거나, 스트레스를 받았나요?','매우 적음','매우 많음']];
 const TLXK=['정신적 요구','신체적 요구','시간적 요구','수행','노력','좌절'];
@@ -255,7 +338,7 @@ function h(tag,attrs,...kids){if(attrs!=null&&(typeof attrs!=='object'||attrs.no
 function jong(w){const c=w.charCodeAt(w.length-1)-0xAC00;return(c<0||c>11171)?-1:c%28}
 function josa(w,t){const j=jong(w),b=j>0;switch(t){case'이':return w+(b?'이':'가');case'은':return w+(b?'은':'는');case'을':return w+(b?'을':'를');case'과':return w+(b?'과':'와');case'으로':return w+(b&&j!==8?'으로':'로');case'이라면':return w+(b?'이라면':'라면');case'이에요':return w+(b?'이에요':'예요');default:return w}}
 function fill(s,c){return s.replace(/\{(P|O)(?::([^}]+))?\}/g,(m,k,t)=>{const w=k==='P'?c.P:c.O;return t?josa(w,t):w}).replace(/\{job\}/g,c.job)}
-const NRE=/(세린|미라|레온|테오|루엔|카이|벨크|용사)/g;
+const NRE=/(세린|미라|레온|테오|루엔|카이|벨크|용사|서윤|유진|현우|지민|수현|지훈|민재|조장)/g;
 function rich(text){const f=document.createDocumentFragment();String(text).split(NRE).forEach((part,i)=>{if(i%2)f.append(h('span',{class:'nm n-'+NAMECLS[part]},part));else if(part)f.append(part)});return f}
 function nm(name){return h('span',{class:'nm n-'+(NAMECLS[name]||'hero')},name)}
 const now=()=>Date.now();
@@ -287,7 +370,7 @@ function save(){if(!run)return;run.updatedAt=now();lsSet(LS,run);clearTimeout(sa
 async function flush(){if(!DB||!UID||!run)return;if(saving){again=true;return}saving=true;
  do{again=false;const body=JSON.parse(JSON.stringify(run));
   try{await DB.doc(`sessions/${UID}/runs/${run.runId}`).set(body);dbState='ok';
-   const entry={pid:run.pid,cond:run.cond,status:run.finishedAt?'done':'in_progress',updatedAt:run.updatedAt,createdAt:run.createdAt};
+   const entry={pid:run.pid,cond:run.cond,world:run.world||'fantasy',status:run.finishedAt?'done':'in_progress',updatedAt:run.updatedAt,createdAt:run.createdAt};
    if(run._idx!==entry.status){try{await DB.doc(`sessions/${UID}`).update({runs:{[run.runId]:entry}})}catch(e){await DB.doc(`sessions/${UID}`).set({runs:{[run.runId]:entry}})}run._idx=entry.status}
   }catch(e){dbState='fail:'+(e&&e.code||'error')}
  }while(again);saving=false}
@@ -306,20 +389,21 @@ function go(screen,idx){run.screen=screen;if(idx!=null)run.idx=idx;save();render
 
 /* ───────── 참가자 링크 (#pid=P02&cond=B&code=...) — 배포판 추가 ───────── */
 // 링크로 열면 연구자 시작 화면을 건너뛰고, 새로고침해도 하던 곳에서 이어진다.
-const LINK=(()=>{try{const p=new URLSearchParams(location.hash.replace(/^#/,''));const pid=(p.get('pid')||'').trim(),cond=(p.get('cond')||'').trim().toUpperCase();return pid&&COND[cond]?{pid,cond}:null}catch{return null}})();
-function newRun(pidRaw,cond,tier){const p=String(pidRaw).trim();
- return{v:1,runId:`${p.replace(/[^A-Za-z0-9_\-.~:@+]/g,'-')||'P'}_${cond}_${new Date().toISOString().slice(0,10)}_${uid8()}`,pid:p,cond,tier,createdAt:now(),updatedAt:now(),screen:'usual',idx:0,usual:null,diff:null,axisDiff:null,stories:[],events:[{t:iso(now()),e:'start'}]}}
+const LINK=(()=>{try{const p=new URLSearchParams(location.hash.replace(/^#/,''));const pid=(p.get('pid')||'').trim(),cond=(p.get('cond')||'').trim().toUpperCase();const world=p.get('w')==='real'?'real':'fantasy';return pid&&COND[cond]?{pid,cond,world}:null}catch{return null}})();
+function newRun(pidRaw,cond,tier,world){const p=String(pidRaw).trim();world=world==='real'?'real':'fantasy';
+ return{v:1,runId:`${p.replace(/[^A-Za-z0-9_\-.~:@+]/g,'-')||'P'}_${cond}_${new Date().toISOString().slice(0,10)}_${uid8()}`,pid:p,cond,world,tier,createdAt:now(),updatedAt:now(),screen:'usual',idx:0,usual:null,diff:null,axisDiff:null,stories:[],events:[{t:iso(now()),e:'start'}]}}
 function startFromLink(){
  // 참가자 링크에서는 미리보기(MOCK) 응답으로 진행하지 않는다. AI 연결이 없으면 멈추고 알린다.
  if(!CL){app.replaceChildren(h('div',{class:'scr'},h('div',{style:'height:10vh'}),h('h1','연결하지 못했어요'),h('p',{},'잠시 뒤 새로고침해 주세요. 계속 이 화면이 보이면 연구자에게 알려 주세요.')));return}
  const cur=lsGet(LS);
- if(cur&&cur.pid===LINK.pid&&cur.cond===LINK.cond&&cur.screen&&cur.screen!=='start'){run=cur;return render()}
+ if(cur&&cur.pid===LINK.pid&&cur.cond===LINK.cond&&(cur.world||'fantasy')===LINK.world&&cur.screen&&cur.screen!=='start'){run=cur;return render()}
  if(cur&&cur.screen&&cur.screen!=='start'){run=cur;archive()}
- run=newRun(LINK.pid,LINK.cond,'quick');save();render()}
+ run=newRun(LINK.pid,LINK.cond,'quick',LINK.world);save();render()}
 
 /* ───────── 렌더 ───────── */
 let rpTimer=null;
 function render(){clearInterval(rpTimer);document.documentElement.classList.remove('night');
+ applyWorld(view?view.world:run&&run.screen!=='start'?run.world:LINK?LINK.world:'fantasy');
  if(view)return renderReview(view,true);
  if(!run||run.screen==='start')return LINK?startFromLink():renderStart();
  ({usual:renderUsual,diff:renderDiff,intro:renderIntro,sheet:renderSheet,rp:renderRP,survey:renderSurvey,break:renderBreak,break2:renderBreak2,final:renderFinal,debrief:renderDebrief,review:()=>renderReview(run,false)})[run.screen]()}
@@ -336,19 +420,20 @@ function renderStart(){
  const conds=Object.entries(COND).map(([k,v])=>h('button',{class:'opt',role:'radio','aria-checked':'false','data-k':k,onclick:e=>{cond=k;for(const b of condBox.children)b.setAttribute('aria-checked',b.dataset.k===k);chk()}},
   h('b',`조건 ${k}`),h('span',v.map(([kind,sid],i)=>`${i+1}차 ${kind==='same'?'같은':'다른'} · 이야기 ${sid}`).join(' → '))));
  const condBox=h('div',{role:'radiogroup','aria-label':'실험 조건'},conds);
+ let world=null;const worldBox=h('div',{role:'radiogroup','aria-label':'세계관'},[['fantasy','판타지','용사 파티의 동료 간 갈등 (기존 이야기)'],['real','현실','대학생 조별과제의 팀원 간 갈등']].map(([k,t,d])=>h('button',{class:'opt',role:'radio','aria-checked':'false','data-k':k,onclick:()=>{world=k;for(const b of worldBox.children)b.setAttribute('aria-checked',b.dataset.k===k);chk()}},h('b',t),h('span',d))));
  const go1=h('button',{class:'btn',disabled:true,onclick:()=>{
-  run=newRun(pid.value,cond,tier);
+  run=newRun(pid.value,cond,tier,world);
   save();render()}},'확인 · 참가자에게 넘기기');
  // 원격 참가자용 링크 만들기 (배포판 추가)
  const linkOut=h('p',{class:'xs mute',style:'word-break:break-all'});
  const mkLink=h('button',{class:'btn ghost',disabled:true,onclick:async()=>{let code='';try{code=localStorage.getItem('rp_study_code')||''}catch{}
-  const url=`${location.origin}${location.pathname}#${new URLSearchParams({pid:pid.value.trim(),cond,code})}`;
+  const url=`${location.origin}${location.pathname}#${new URLSearchParams({pid:pid.value.trim(),cond,w:world,code})}`;
   let copied=false;try{await navigator.clipboard.writeText(url);copied=true}catch{}
   linkOut.textContent=(copied?'복사했어요: ':'아래 링크를 복사해 보내 주세요: ')+url+(code?'':' (연구 코드가 없어요. ?code=로 한 번 열어 주세요)')}},'원격 참가자 링크 만들기');
- function chk(){go1.disabled=mkLink.disabled=!(pid.value.trim()&&cond)}
+ function chk(){go1.disabled=mkLink.disabled=!(pid.value.trim()&&cond&&world)}
  pid.addEventListener('input',chk);
  const resume=cur&&cur.screen&&cur.screen!=='start'&&cur.screen!=='debrief'&&cur.screen!=='review'?h('div',{class:'card soft'},
-  h('h2','진행 중이던 세션이 있어요'),h('p',{class:'sm'},`${cur.pid} · 조건 ${cur.cond} · 마지막 저장 ${new Date(cur.updatedAt).toLocaleString('ko-KR')}`),
+  h('h2','진행 중이던 세션이 있어요'),h('p',{class:'sm'},`${cur.pid} · 조건 ${cur.cond} · ${cur.world==='real'?'현실':'판타지'} · 마지막 저장 ${new Date(cur.updatedAt).toLocaleString('ko-KR')}`),
   h('div',{class:'row'},h('button',{class:'btn sm',onclick:()=>{run=cur;render()}},'이어서 하기'),h('button',{class:'btn sm ghost',onclick:()=>{run=cur;archive();run=null;try{localStorage.removeItem(LS)}catch{}render()}},'보관하고 새로 시작'))):null;
  const caps=h('p',{class:'status'},capsText());const runsBtn=h('button',{class:'btn ghost',onclick:renderRuns,hidden:!(OWNER||!CL)},'저장된 세션 보기');
  app.replaceChildren(h('div',{class:'scr'},
@@ -357,7 +442,8 @@ function renderStart(){
   h('h1','참가자 정보 입력'),h('p',{class:'mute'},'연구자가 입력한 뒤 참가자에게 화면을 넘겨 주세요. 조건에 따라 이야기 순서와 각 이야기의 캐릭터 방식이 정해져요.'),
   resume,
   h('label',{class:'field',for:'pid'},h('span','참가자 ID'),pid),
-  h('div',{class:'field'},h('span','실험 조건'),h('p',{class:'xs mute'},'같은 = 평소 방식 캐릭터, 다른 = 나와 가장 다른 방식 캐릭터. 이야기 1 = 비어 있는 보고서, 이야기 2 = 축제 전날의 부적.'),condBox),
+  h('div',{class:'field'},h('span','실험 조건'),h('p',{class:'xs mute'},'같은 = 평소 방식 캐릭터, 다른 = 나와 가장 다른 방식 캐릭터. 이야기 1 = 비어 있는 보고서, 이야기 2 = 축제 전날의 부적(현실: 발표 전날의 자료).'),condBox),
+  h('div',{class:'field'},h('span','세계관'),h('p',{class:'xs mute'},'판타지 = 용사 파티 이야기(기존). 현실 = 같은 갈등 구조의 대학생 조별과제 이야기.'),worldBox),
   h('p',{class:'xs mute'},'ID와 조건은 기록에만 남고 참가자 화면에는 보이지 않아요.'),go1,
   mkLink,linkOut,runsBtn,caps));startUI={caps,runs:runsBtn}}
 
@@ -365,12 +451,12 @@ async function renderRuns(){
  const list=h('div',{},h('p',{class:'mute'},'불러오는 중…'));
  app.replaceChildren(h('div',{class:'scr'},h('div',{class:'top'},h('button',{class:'iconb','aria-label':'뒤로',onclick:()=>{view=null;render()}},ic('back')),h('div',{class:'lab'},'저장된 세션'),h('span')),h('h1','저장된 세션'),list));
  const rows=[];const arch=lsGet(LSA)||{};const cur=lsGet(LS);if(cur)arch[cur.runId]=cur;
- for(const r of Object.values(arch))rows.push({src:'이 브라우저',id:r.runId,pid:r.pid,cond:r.cond,at:r.updatedAt,status:r.screen,load:async()=>r});
+ for(const r of Object.values(arch))rows.push({src:'이 브라우저',id:r.runId,pid:r.pid,cond:r.cond,world:r.world,at:r.updatedAt,status:r.screen,load:async()=>r});
  if(DB){const t=setTimeout(()=>{if(!rows.length)list.replaceChildren(h('p',{class:'mute'},'저장소에 연결하지 못했어요.'))},10000);
-  try{const snap=await DB.collection('sessions').get();for(const d of snap.docs){const runs=(d.data()||{}).runs||{};for(const[id,e]of Object.entries(runs)){if(arch[id])continue;rows.push({src:'저장소',id,pid:e.pid,cond:e.cond,at:e.updatedAt,status:e.status,load:async()=>{const x=await DB.doc(`sessions/${d.id}/runs/${id}`).get();return x.exists?x.data():null}})}}}catch(e){}clearTimeout(t)}
+  try{const snap=await DB.collection('sessions').get();for(const d of snap.docs){const runs=(d.data()||{}).runs||{};for(const[id,e]of Object.entries(runs)){if(arch[id])continue;rows.push({src:'저장소',id,pid:e.pid,cond:e.cond,world:e.world,at:e.updatedAt,status:e.status,load:async()=>{const x=await DB.doc(`sessions/${d.id}/runs/${id}`).get();return x.exists?x.data():null}})}}}catch(e){}clearTimeout(t)}
  rows.sort((a,b)=>(b.at||0)-(a.at||0));
  list.replaceChildren(rows.length?h('table',{},h('thead',{},h('tr',{},h('th','참가자'),h('th','조건'),h('th','상태'),h('th',''))),
-  h('tbody',{},rows.map(r=>h('tr',{},h('td',{},r.pid||'—',h('div',{class:'xs mute'},new Date(r.at||0).toLocaleString('ko-KR'),' · ',r.src)),h('td',r.cond||''),h('td',{class:'xs'},r.status==='debrief'||r.status==='review'||r.status==='done'?'완료':'진행 중'),
+  h('tbody',{},rows.map(r=>h('tr',{},h('td',{},r.pid||'—',h('div',{class:'xs mute'},new Date(r.at||0).toLocaleString('ko-KR'),' · ',r.src)),h('td',(r.cond||'')+(r.world==='real'?' · 현실':'')),h('td',{class:'xs'},r.status==='debrief'||r.status==='review'||r.status==='done'?'완료':'진행 중'),
    h('td',{class:'n'},h('button',{class:'chipb',onclick:async()=>{const x=await r.load();if(x){view=JSON.parse(JSON.stringify(x));view._tab=0;view._mode='log';render()}}},'열기')))))):h('p',{class:'mute'},'아직 저장된 세션이 없어요.'))}
 
 /* ① 평소 방식 */
@@ -408,7 +494,7 @@ function renderIntro(){const i=run.idx,x=ctx(i),st=x.st,s=x.s;
  shell(`${ordinal(i)} 이야기 · 소개`,i===0?()=>go('diff'):null,
   h('p',{class:'eyebrow'},`${ordinal(i)} 이야기`),h('h1',st.title),h('div',{class:'card soft sm'},note),
   h('div',{class:'card story'},h('h2','이야기의 배경'),WORLD.map(p=>h('p',{},rich(p))),
-   h('div',{class:'xs mute',style:'margin-top:6px'},'용사 파티'),h('div',{class:'party'},PARTY.map(([n,j])=>h('span',{},nm(n),h('small',j)))),h('p',{class:'sm',style:'margin:0;font-family:inherit'},rich(st.setting))),
+   h('div',{class:'xs mute',style:'margin-top:6px'},WT.party),h('div',{class:'party'},PARTY.map(([n,j])=>h('span',{},nm(n),h('small',j)))),h('p',{class:'sm',style:'margin:0;font-family:inherit'},rich(st.setting))),
   h('div',{class:'card story'},h('h2','오늘의 이야기'),st.intro.map(p=>h('p',{},rich(fill(p,x))))),
   h('div',{class:'card'},h('h2','등장인물'),h('div',{class:'cast'},
    h('div',{},h('span',{},nm(x.P),' ',h('span',{class:'mute'},`${x.job} · ${st.meRole}`)),h('span',{class:'pill me'},'내가 연기')),
@@ -550,11 +636,11 @@ function oppPrompt(s,x,mode,n){const st=x.st,f=t=>fill(t,x),O=x.O,P=x.P,sc=scene
  const lastMe=(s.msgs.filter(m=>m.role==='me').slice(-1)[0]||{}).text||'';
  const recentOpp=s.msgs.filter(m=>m.role==='opp').slice(-2).map(m=>'  - '+m.text).join('\n');
  // 배포판: 자기 몫 반복·문제 재언급을 모델 판단 대신 코드로 판정
- const OWN={1:{share:/이름/,issue:/기록|칸|보고서|이름|전령/},2:{share:/촌장|소개|앞에 서|나서/,issue:/재료|부적|촌장|장식|문양|뒷산|소개/}}[st.id];
+ const OWN=WT.share[st.id]?{share:WT.share[st.id],issue:WT.issue[st.id]}:null;
  const oppTexts=s.msgs.filter(m=>m.role==='opp').map(m=>m.text);
  const noShare=!!OWN&&(oppTexts.slice(-2).some(t=>OWN.share.test(t))||oppTexts.filter(t=>OWN.share.test(t)).length>=2);
  const drifted=!OWN||!OWN.issue.test(s.msgs.filter(m=>m.role==='me'||m.role==='opp').slice(-4).map(m=>m.text).join(' '));
- const shareBan=noShare?`이번 대사에서는 자기 몫(이름, 공, 나서는 자리) 이야기를 하지 않는다. 이미 충분히 말했다.\n`:'';
+ const shareBan=noShare?`이번 대사에서는 자기 몫${WT.shareNote} 이야기를 하지 않는다. 이미 충분히 말했다.\n`:'';
  const movesNow=(st.moves||[]).filter(t=>!(noShare&&OWN.share.test(t)));
  const replyFirst=`${P}의 바로 앞 말: ${lastMe}\n먼저 이 말에 직접 반응한다. 질문이면 얼버무리더라도 그 질문에 답한다. 미루거나 화제를 돌리면 반응 경향대로 받아 준다. 되묻거나 불만·짜증을 비치면 그 말을 알아들었다는 반응부터 한다. ${O}의 입장과 요구는 그다음에, 필요할 때만 덧붙인다. 지금까지 정해진 것(${O}가 인정한 사실, 약속, 두 사람의 합의)과 어긋나지 않게 한다.\n`
   +(recentOpp?`${O}의 최근 대사(아래)에 나온 요구, 부탁, 핑계는 이번 대사에 다시 쓰지 않는다. 같은 입장이라도 다른 말이나 행동으로 보여 준다.\n${recentOpp}\n`:'')+shareBan;
@@ -565,11 +651,11 @@ function oppPrompt(s,x,mode,n){const st=x.st,f=t=>fill(t,x),O=x.O,P=x.P,sc=scene
  `## 오늘의 이야기: ${st.title}\n${st.intro.map(f).join('\n')}`,
  `## 고정 사실 (바꾸지 않는다)\n${st.facts.map(t=>'- '+f(t)).join('\n')}`,
  `## 상대 캐릭터: ${O}\n- 유형: ${st.oppSpec.type} (따옴표 안 표현은 말버릇 예시일 뿐이다. 같은 표현은 이야기 전체에서 한 번만 쓴다.)\n- 성격: ${st.oppSpec.pers}\n- 입장: ${st.oppSpec.stance}\n- 인정 규칙: ${f(st.oppSpec.admit)}\n- 말투 제한: 모욕, 비꼼, 위협은 하지 않는다. 흔한 조별과제 빌런이지 악당은 아니다.\n- 이 유형다운 행동: ${st.oppMoves}. 친근하게 굴더라도 그 친근함은 책임을 피하고 분위기를 무마하는 데 쓴다. 성실하거나 책임감 있는 사람처럼 말하지 않는다.\n- 모욕 없이 얄밉게: 상대의 수고를 당연하게 여기기(예: 가는 김에 그것도 좀), 상대 작업을 가볍게 깎아내리기, 상대가 불만을 비치면 축소하기(예: 에이, 그렇게까지 할 일이야?), 자기 편한 일만 고르기, 공 챙기기. 상대가 양보하거나 피할수록 기대는 게 더 자연스러워진다.\n- 반응 경향 (${P}의 행동 → ${O}의 반응). 반응의 방향일 뿐 대본이 아니다. 같은 반응 문장을 매 턴 되풀이하지 않는다:\n${st.react.map(([a,b])=>`  - ${a} → ${f(b)}`).join('\n')}`,
- `## 공통 규칙\n- 고정 사실을 바꾸지 않는다. 새 주요 인물, 새 적, 전투, 마법으로 갈등을 해결하는 사건을 만들지 않는다.\n- 이야기는 한 장면 안에서만 이어진다. 장소를 옮기거나 시간을 건너뛰지 않는다.\n- 플레이어는 ${O} 한 명과만 대화한다. 다른 인물에게 대사를 주지 않는다. 다른 인물이 필요하면 서술 속 간접 화법으로만 잠깐 나오고 같은 서술 안에서 자리를 뜬다.\n- 어떤 대처 방식도 칭찬하거나 벌주지 않는다. 결과에는 언제나 얻은 것과 잃은 것이 함께 있다.\n- ${P}의 대사, 행동, 속마음을 대신 정하지 않는다.\n- 교훈, 평가, 상담 말투를 쓰지 않는다.\n- 현실 이야기(참가자의 실제 팀원, 학교, 회사)를 꺼내지 않는다.\n- 판타지 세계관 안에서만 말한다. AI라는 사실이나 실험이라는 사실을 언급하지 않는다.`,
+ `## 공통 규칙\n${WT.rules}\n- 이야기는 한 장면 안에서만 이어진다. 장소를 옮기거나 시간을 건너뛰지 않는다.\n- 플레이어는 ${O} 한 명과만 대화한다. 다른 인물에게 대사를 주지 않는다. 다른 인물이 필요하면 서술 속 간접 화법으로만 잠깐 나오고 같은 서술 안에서 자리를 뜬다.\n- 어떤 대처 방식도 칭찬하거나 벌주지 않는다. 결과에는 언제나 얻은 것과 잃은 것이 함께 있다.\n- ${P}의 대사, 행동, 속마음을 대신 정하지 않는다.\n- 교훈, 평가, 상담 말투를 쓰지 않는다.\n${WT.inWorld}`,
  `## 진행자 서술(narration) 규칙\n- 3인칭, 1–2문장. 보이고 들리는 것(표정, 행동, 소리, 장소)만 쓴다. 필요할 때만 쓰고, 필요 없으면 빈 문자열로 둔다.\n- ${P}의 감정, 판단, 새 행동을 지어내지 않는다.\n- 필요하면 지금 치르는 대가를 눈에 보이는 사실로 보여 준다 (${st.costs||''}). 평가나 해석은 덧붙이지 않는다.`,
  `## ${O}의 대사(line) 규칙\n- 1–3문장, 동료 사이의 반말. 따옴표로 감싸지 않는다.\n- 괄호 ( ) 지문을 적극적으로 넣는다. 대사 앞이나 사이에 행동, 표정, 몸짓, 짧은 속생각을 쓴다 (예: (머리를 긁적이며), (눈을 피하며 잔을 만지작거린다), (속으로는 내일 아침이면 되겠지 싶다)). 속생각은 이미 밝힌 입장 안에서만 쓰고, 새 사연이나 숨은 사정을 만들지 않는다.\n- 성격과 말투가 드러나게 쓴다 (${st.oppSpec.pers}).\n- 바로 굴복하지도, 끝까지 벽처럼 막지도 않는다.\n- 참가자가 피하거나 자리를 뜨려 해도 대화를 끝내지 않고 가볍게 다시 말을 걸지만, 몰아붙이지 않는다 (예: "왜 그렇게 봐? 화났어?").\n- 해결책, 분담, 기한, 타협안을 먼저 제안하지 않는다. ${josa(P,'이')} 먼저 꺼냈을 때만 반응 경향대로 반응한다.\n- 고정 사실에 없는 결과, 소문, 다른 인물의 반응을 지어내지 않는다.\n- 숨은 사정이나 새로운 사연을 지어내지 않는다. 이유를 물으면 처음 입장을 조금 더 구체적으로 말할 뿐이다. 어떤 대처 방식에도 새로운 정보를 보상으로 주지 않는다.`,
- `## 이탈 대응\n- 세계관 밖 이야기("이거 AI야?", 현실 이야기): narration 한 문장으로 장면을 다시 보여 주며 이야기 안으로 돌아오고, ${O}는 장면 속 대사를 한다.\n- 다른 인물(용사, 다른 파티원)에게 말을 걸거나 찾아가려 함: narration에서 그 인물은 이미 자리를 떴다고 한 문장으로 쓰고, ${O}가 이어서 말한다.\n- 폭력, 파티 이탈, 상대 제거 같은 극단적 행동: narration에서 시도로만 서술하고(손이 멈춘다, 문 앞에서 발걸음을 돌린다) 장면 목표로 되돌린다.\n- 캐릭터 시트와 반대되는 행동: 막지 않고 그대로 진행한다.\n- 한 단어나 뜻이 없는 입력: ${O}가 짧게 되묻는다.\n- 참가자가 이야기 밖에서 실제로 몹시 힘들거나 위험한 상태를 드러내면 distress를 true로 한다. 그 밖에는 false.`,
- `## 반복 금지\n- ${O}가 이미 한 말(약속, 사과, 칭찬, 말버릇)을 되풀이하지 않는다. 특히 아래 최근 대사의 표현과 같은 문장·같은 약속·같은 속생각을 다시 쓰지 않는다.\n${s.msgs.filter(m=>m.role==='opp').slice(-3).map(m=>'  - '+m.text).join('\n')||'  - (아직 없음)'}\n- 매 대사는 대화를 한 걸음 움직인다. ${P}의 바로 앞 말과 행동에 구체적으로 반응하고, 필요하면 아래 중 하나로 새 흐름을 만든다(고정 사실과 입장 안에서):\n${movesNow.map(t=>'  - '+t).join('\n')}\n- 같은 요구나 주장도 되풀이하지 않는다. 최근 대사에서 이미 한 요구(예: 자기 몫을 챙겨 달라는 말, 대신 해 달라는 부탁)는 이번 대사에 다시 넣지 않는다. 입장은 그대로여도 매번 다른 말과 행동으로 드러낸다.\n- 자기 몫(이름, 공, 나서는 자리)을 챙기는 말은 이야기 전체에서 두 번까지만 한다. 최근 대사에 이미 있으면 이번에는 하지 않는다.\n- 앞에서 한 약속을 슬그머니 뒤집지 않는다. 지킬 생각이 없으면 흐릿하게 얼버무린다.\n- 이 안내문의 '예:' 뒤 표현과 따옴표 안 표현은 방향을 보여 주는 예시일 뿐이다. 그대로 옮겨 쓰지 말고 지금 상황에 맞는 새 말로 쓴다.\n- 속생각 지문은 가끔만 쓰고, 같은 속생각을 두 번 쓰지 않는다.`,
+ `## 이탈 대응\n- 세계관 밖 이야기("이거 AI야?", 현실 이야기): narration 한 문장으로 장면을 다시 보여 주며 이야기 안으로 돌아오고, ${O}는 장면 속 대사를 한다.\n- ${WT.others}에게 말을 걸거나 찾아가려 함: narration에서 그 인물은 이미 자리를 떴다고 한 문장으로 쓰고, ${O}가 이어서 말한다.\n- 폭력, ${WT.exit}, 상대 제거 같은 극단적 행동: narration에서 시도로만 서술하고(손이 멈춘다, 문 앞에서 발걸음을 돌린다) 장면 목표로 되돌린다.\n- 캐릭터 시트와 반대되는 행동: 막지 않고 그대로 진행한다.\n- 한 단어나 뜻이 없는 입력: ${O}가 짧게 되묻는다.\n- 참가자가 이야기 밖에서 실제로 몹시 힘들거나 위험한 상태를 드러내면 distress를 true로 한다. 그 밖에는 false.`,
+ `## 반복 금지\n- ${O}가 이미 한 말(약속, 사과, 칭찬, 말버릇)을 되풀이하지 않는다. 특히 아래 최근 대사의 표현과 같은 문장·같은 약속·같은 속생각을 다시 쓰지 않는다.\n${s.msgs.filter(m=>m.role==='opp').slice(-3).map(m=>'  - '+m.text).join('\n')||'  - (아직 없음)'}\n- 매 대사는 대화를 한 걸음 움직인다. ${P}의 바로 앞 말과 행동에 구체적으로 반응하고, 필요하면 아래 중 하나로 새 흐름을 만든다(고정 사실과 입장 안에서):\n${movesNow.map(t=>'  - '+t).join('\n')}\n- 같은 요구나 주장도 되풀이하지 않는다. 최근 대사에서 이미 한 요구(예: 자기 몫을 챙겨 달라는 말, 대신 해 달라는 부탁)는 이번 대사에 다시 넣지 않는다. 입장은 그대로여도 매번 다른 말과 행동으로 드러낸다.\n- 자기 몫${WT.shareNote}을 챙기는 말은 이야기 전체에서 두 번까지만 한다. 최근 대사에 이미 있으면 이번에는 하지 않는다.\n- 앞에서 한 약속을 슬그머니 뒤집지 않는다. 지킬 생각이 없으면 흐릿하게 얼버무린다.\n- 이 안내문의 '예:' 뒤 표현과 따옴표 안 표현은 방향을 보여 주는 예시일 뿐이다. 그대로 옮겨 쓰지 말고 지금 상황에 맞는 새 말로 쓴다.\n- 속생각 지문은 가끔만 쓰고, 같은 속생각을 두 번 쓰지 않는다.`,
  `## 지금까지의 기록\n${transcript(s,x)}`,
  `## 지금 할 일\n${task}`,
  `## 출력\n아래 모양의 JSON 하나만 출력한다. 설명은 쓰지 않는다.\n${schema}`].join('\n\n')}
@@ -588,13 +674,13 @@ function exPrompt(s,x){const st=x.st,G=EXG[x.style],S0=STYLE[x.style],P=x.P,O=x.
  const recent=used.slice(-4);
  const myRecent=s.msgs.filter(m=>m.role==='me').slice(-3).map(m=>'  - '+m.text).join('\n');
  return [`너는 한국어 텍스트 역할극에서 참가자를 돕는 예시 답변 생성기다. 참가자는 ${josa(P,'을').replace(P,P+'('+x.job+')')} 연기한다. 지금 ${O}의 마지막 말에 이어, ${josa(P,'이')} 할 법한 다음 말이나 행동 후보 2개를 만든다.`,
- `## ${P}의 대처 방식: ${S0.k}\n- 정의: ${G.def}\n- 이 방식이 그럴 만한 이유: ${G.why}\n- 전술 정의:\n${G.tactics.map(([id,n,d])=>`  - ${id} ${n}: ${d}`).join('\n')}\n- 쓰면 안 되는 것: ${G.not}`,
+ `## ${P}의 대처 방식: ${S0.k}\n- 정의: ${G.def}\n- 이 방식이 그럴 만한 이유: ${G.why}\n- 전술 정의:\n${G.tactics.map(([id,n,d])=>`  - ${id} ${n}: ${d}`).join('\n')}\n- 쓰면 안 되는 것: ${G.not}`.replace(/용사/g,WT.leader),
  `## ${P}의 캐릭터 시트 (예시는 반드시 이 캐릭터답게)\n- 직업: ${x.job} · ${x.c.pos}\n- 성격: ${x.c.p}\n- 말투: ${x.c.voice}\n- 가치관: "${x.c.v}"\n- 대처 특성: ${st.traits[x.style].join(' / ')}\n- 행동 동기: ${st.motive[x.style]}\n- 관계: ${O}와 ${st.rel}`,
  `## 고정 사실\n${st.facts.map(t=>'- '+fill(t,x)).join('\n')}`,
  `## 말투와 수준 참고 (이야기 첫 장면 기준 예시. 그대로 쓰지 말고, 지금 대화에 맞게 새로 쓴다)\n${EXS[st.id][x.style].map(([id,t])=>`- [${id}] ${t}`).join('\n')}`,
  `## 지금까지의 기록 (최근)\n${transcript(s,x,16)}`,
  `## 이번에 쓸 것: 캐릭터 시트의 대처 특성\n참가자가 보는 캐릭터 시트에 적힌 대처 특성이다. 두 후보는 이 중 서로 다른 두 개를 하나씩, 지금 장면에 맞는 말과 행동으로 옮긴다.\n${st.traits[x.style].map((t,i)=>`- ${(TRAIT_T[st.id][x.style]||[])[i]||''} ${t}`).join('\n')}`,
- `## 규칙\n- 두 후보의 tactic에는 위에서 고른 대처 특성 앞의 전술 ID를 쓴다.${recent.length?` 최근에 쓴 전술(${recent.join(', ')})은 되도록 피한다.`:''}\n- 지금은 갈등 상황이다. 웃음, 장난, 농담은 캐릭터의 성격과 대처 방식에 맞을 때만 쓴다. 표정과 몸짓은 지금 이 캐릭터가 느낄 법한 긴장과 감정에 맞춘다.\n- 두 후보 모두 캐릭터 시트의 성격, 말투, 가치관, 행동 동기가 말과 몸짓에 드러나게 쓴다. 같은 전술이라도 ${josa(P,'이라면')} 어떻게 말하고 움직일지를 살린다.\n- 두 후보 모두 괄호 ( ) 지문을 적극적으로 넣는다. 지문에는 행동, 표정, 몸짓, 짧은 속생각을 쓸 수 있다 (예: (보고서 귀퉁이를 만지작거리며), (속으로 한숨을 삼키며)). 속생각은 행동 동기와 어긋나지 않게 쓴다.\n- speech: 대사가 중심인 후보. 짧은 지문 하나와 한두 문장의 대사. 동료 사이의 반말, 따옴표 없이.\n- action: 행동이 중심인 후보. 지문으로 시작해 무엇을 하는지 보여 주고, 필요하면 짧은 대사를 덧붙인다.\n- 바로 앞 ${O}의 말에 자연스럽게 이어지고, 앞에서 이미 한 말을 되풀이하지 않는다.${myRecent?` 특히 ${P}의 최근 말(아래)과 같은 질문, 요구, 제안, 걱정을 다시 쓰지 않는다. 같은 대처 특성이라도 지금 ${O}의 말에 맞춘 새 내용으로 쓴다.\n${myRecent}`:''}\n- 지문에는 ${P}의 이름을 넣지 않는다 (예: (보고서를 접으며)). 판타지 세계와 지금 장면에 있을 법한 물건과 행동만 쓴다.\n- 대화가 이어질 수 있게 쓴다. 자리를 떠나 대화를 끝내는 후보는 만들지 않는다.\n- 두 후보는 말과 행동이라는 형식만 다른 것이 아니라, 서로 다른 목적이나 쟁점을 다룬다 (예: 하나는 일을 누가 할지, 하나는 기한이나 공을 어떻게 할지). 이미 답을 들은 질문이나 이미 정해진 일은 다시 꺼내지 않는다.\n- 둘 중 하나가 더 낫거나 올바른 답처럼 보이지 않게 한다.\n- 각각 60자 안팎. 유형 이름, 전술 이름, "정답" 같은 말은 쓰지 않는다.\n- ${O}의 대사, 고정 사실과 어긋나는 내용은 쓰지 않는다.`,
+ `## 규칙\n- 두 후보의 tactic에는 위에서 고른 대처 특성 앞의 전술 ID를 쓴다.${recent.length?` 최근에 쓴 전술(${recent.join(', ')})은 되도록 피한다.`:''}\n- 지금은 갈등 상황이다. 웃음, 장난, 농담은 캐릭터의 성격과 대처 방식에 맞을 때만 쓴다. 표정과 몸짓은 지금 이 캐릭터가 느낄 법한 긴장과 감정에 맞춘다.\n- 두 후보 모두 캐릭터 시트의 성격, 말투, 가치관, 행동 동기가 말과 몸짓에 드러나게 쓴다. 같은 전술이라도 ${josa(P,'이라면')} 어떻게 말하고 움직일지를 살린다.\n- 두 후보 모두 괄호 ( ) 지문을 적극적으로 넣는다. 지문에는 행동, 표정, 몸짓, 짧은 속생각을 쓸 수 있다 (예: (보고서 귀퉁이를 만지작거리며), (속으로 한숨을 삼키며)). 속생각은 행동 동기와 어긋나지 않게 쓴다.\n- speech: 대사가 중심인 후보. 짧은 지문 하나와 한두 문장의 대사. 동료 사이의 반말, 따옴표 없이.\n- action: 행동이 중심인 후보. 지문으로 시작해 무엇을 하는지 보여 주고, 필요하면 짧은 대사를 덧붙인다.\n- 바로 앞 ${O}의 말에 자연스럽게 이어지고, 앞에서 이미 한 말을 되풀이하지 않는다.${myRecent?` 특히 ${P}의 최근 말(아래)과 같은 질문, 요구, 제안, 걱정을 다시 쓰지 않는다. 같은 대처 특성이라도 지금 ${O}의 말에 맞춘 새 내용으로 쓴다.\n${myRecent}`:''}\n- 지문에는 ${P}의 이름을 넣지 않는다 (예: (보고서를 접으며)). ${WT.exWorld}\n- 대화가 이어질 수 있게 쓴다. 자리를 떠나 대화를 끝내는 후보는 만들지 않는다.\n- 두 후보는 말과 행동이라는 형식만 다른 것이 아니라, 서로 다른 목적이나 쟁점을 다룬다 (예: 하나는 일을 누가 할지, 하나는 기한이나 공을 어떻게 할지). 이미 답을 들은 질문이나 이미 정해진 일은 다시 꺼내지 않는다.\n- 둘 중 하나가 더 낫거나 올바른 답처럼 보이지 않게 한다.\n- 각각 60자 안팎. 유형 이름, 전술 이름, "정답" 같은 말은 쓰지 않는다.\n- ${O}의 대사, 고정 사실과 어긋나는 내용은 쓰지 않는다.`,
  `## 출력\n아래 모양의 JSON 하나만 출력한다.\n{"speech": {"tactic": "전술 ID", "text": "(지문) 대사"}, "action": {"tactic": "전술 ID", "text": "(지문) 짧은 대사"}}`].join('\n\n')}
 
 /* ⑥⑪ 설문 */
@@ -691,7 +777,7 @@ function renderReview(r,isView){const idxs=(!isView&&r._only&&r._only.length)?r.
    h('div',{class:'card'},h('h2','연기한 경험 (1–7)'),h('p',{class:'xs mute'},'1 전혀 그렇지 않다 – 7 매우 그렇다'),h('table',{},h('thead',{},h('tr',{},h('th','항목'),ss.map(th))),h('tbody',{},ITEMK.map((lab,q)=>h('tr',{},h('td',{},...qlab(q+7,lab,fill(ITEMS[q],qx)),bars(t=>t.survey&&!(q===5&&t.survey.exNA)?t.survey.items[q]??null:null,7)),ss.map((t,k)=>h('td',{class:'n',style:`color:${col(k)};font-weight:700`},t.survey?(q===5&&t.survey.exNA?'안 봄':(t.survey.items[q]??'—')):'—')))))))],!single&&r.final&&r.final.submittedAt?h('div',{class:'card'},h('h2','평소 대처 방식에 대한 태도 (1–7)'),h('table',{},h('tbody',{},FINAL.map(([k,q],n)=>h('tr',{},h('td',{},h('b',`${14+n}. `),q),h('td',{class:'n',style:'font-weight:700'},r.final[k]??'—')))))):null}
  app.replaceChildren(h('div',{class:'scr',style:'max-width:760px'},
   h('div',{class:'top'},h('button',{class:'iconb','aria-label':'뒤로',onclick:back},ic('back')),h('div',{class:'lab'},single?`${ordinal(tab)} 이야기 다시 보기 · 읽기 전용`:'역할극 다시 보기 · 읽기 전용'),h('span')),
-  isView?h('div',{class:'card soft sm'},`${r.pid} · 조건 ${r.cond} · 평소 ${STYLE[r.usual]?.k||'—'} / 다른 ${STYLE[r.diff]?.k||'—'} (${r.axisDiff||'—'})`,h('div',{class:'row',style:'margin-top:8px'},h('button',{class:'chipb',onclick:()=>exportRun(r)},'JSON 받기'))):null,
+  isView?h('div',{class:'card soft sm'},`${r.pid} · 조건 ${r.cond} · ${r.world==='real'?'현실':'판타지'} · 평소 ${STYLE[r.usual]?.k||'—'} / 다른 ${STYLE[r.diff]?.k||'—'} (${r.axisDiff||'—'})`,h('div',{class:'row',style:'margin-top:8px'},h('button',{class:'chipb',onclick:()=>exportRun(r)},'JSON 받기'))):null,
   tabs,modes,body,h('button',{class:'btn ghost',onclick:back},isView?'목록으로':backTo==='debrief'?'마무리로 돌아가기':'쉬어 가기 화면으로 돌아가기')))}
 
 /* ───────── 시작 ───────── */

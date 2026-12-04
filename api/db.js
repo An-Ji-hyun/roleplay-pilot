@@ -41,6 +41,7 @@ function encodeRun(data) {
     json: JSON.stringify(data),
     pid: data.pid ?? null,
     cond: data.cond ?? null,
+    world: data.world ?? 'fantasy',
     screen: data.screen ?? null,
     createdAt: data.createdAt ?? null,
     updatedAt: data.updatedAt ?? null,
